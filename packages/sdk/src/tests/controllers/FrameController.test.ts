@@ -23,7 +23,7 @@ import {
     UpdateZIndexMethod,
     VerticalAlign,
 } from '../../types/FrameTypes';
-import { GradientType, RelativeOffsets } from '../../types/GradientStyleTypes';
+import { GradientType } from '../../types/GradientStyleTypes';
 import { ShapeFrameSource, ShapeType, StrokeLineStyleType } from '../../types/ShapeTypes';
 import { TextContent } from '../../types/TextContentTypes';
 import { MarkedListType } from '../../types/TextStyleTypes';
