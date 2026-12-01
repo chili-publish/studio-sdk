@@ -528,8 +528,12 @@ export class FrameController {
      * @param imageFrameId the id of the imageFrame where an image needs to be assigned to
      * @param url A valid image uri
      * @returns
-     * @deprecated Setting an image from a plain url should no longer be used. Use
-     * {@link FrameController.setImageFromConnector} or {@link FrameController.setImageFromBrandkitMedia} instead.
+     * @deprecated Setting an image from a plain url should no longer be used.
+     * The editor and PNG output don't draw the frame's stroke,
+     * corner radius or clipping shape on a url image,
+     * and a malformed url throws an unhandled error instead of a validation error.
+     * Use {@link FrameController.setImageFromConnector}
+     * or {@link FrameController.setImageFromBrandkitMedia} instead.
      */
     setImageFromUrl = async (imageFrameId: Id, url: string) => {
         const source: ImageFrameUrlSource = { url: url, type: ImageSourceTypeEnum.url };
