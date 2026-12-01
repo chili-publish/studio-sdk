@@ -76,12 +76,7 @@ export class ComponentConnectorController {
     ) => {
         const res = await this.#editorAPI;
         return res
-            .componentsConnectorQueryVersions(
-                connectorId,
-                componentId,
-                JSON.stringify(options),
-                JSON.stringify(context),
-            )
+            .componentConnectorQueryVersions(connectorId, componentId, JSON.stringify(options), JSON.stringify(context))
             .then((result) => getEditorResponseData<ResourceVersionPage>(result));
     };
 
