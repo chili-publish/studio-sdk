@@ -1,6 +1,6 @@
 import { EditorAPI, Id } from '../types/CommonTypes';
 import { ColorUsage } from '../types/ColorStyleTypes';
-import { CornerRadiusUpdateModel, ShapeFrameSource, ShapeProperties } from '../types/ShapeTypes';
+import { CornerRadiusUpdateModel, ShapeFrameSource, ShapeProperties, StrokeLineStyle } from '../types/ShapeTypes';
 import { getEditorResponseData } from '../utils/EditorResponseData';
 
 /**
@@ -85,6 +85,17 @@ export class ShapeController {
      */
     setStrokeWeight = async (id: Id, strokeWeight: number) => {
         const properties: ShapeProperties = { strokeWeight: strokeWeight };
+        return this.setShapeProperties(id, properties);
+    };
+
+    /**
+     * This method will set the stroke line style of a specified shape frame or image frame container.
+     * @param id the id of the shape frame or image frame that needs to get updated.
+     * @param strokeLineStyle the new stroke line style, e.g. `{ type: StrokeLineStyleType.dashed }`.
+     * @experimental This method is experimental and may be changed in the future.
+     */
+    setStrokeLineStyle = async (id: Id, strokeLineStyle: StrokeLineStyle) => {
+        const properties: ShapeProperties = { strokeLineStyle };
         return this.setShapeProperties(id, properties);
     };
 

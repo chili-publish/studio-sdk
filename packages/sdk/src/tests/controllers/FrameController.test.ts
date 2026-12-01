@@ -24,7 +24,7 @@ import {
     VerticalAlign,
 } from '../../types/FrameTypes';
 import { GradientType } from '../../types/GradientStyleTypes';
-import { ShapeFrameSource, ShapeType } from '../../types/ShapeTypes';
+import { ShapeFrameSource, ShapeType, StrokeLineStyleType } from '../../types/ShapeTypes';
 import { TextContent } from '../../types/TextContentTypes';
 import { MarkedListType } from '../../types/TextStyleTypes';
 import { castToEditorResponse, getEditorResponseData } from '../../utils/EditorResponseData';
@@ -1036,6 +1036,16 @@ describe('Anchoring', () => {
         expect(mockedEditorApi.updateFrameGradientSettings).toHaveBeenCalledWith(
             id,
             JSON.stringify({ gradient: gradient }),
+        );
+    });
+
+    it('should be possible to set the shape frame stroke line style', async () => {
+        const callsBefore = (mockedEditorApi.setShapeProperties as jest.Mock).mock.calls.length;
+        await mockedFrameController.setShapeFrameStrokeLineStyle(id, { type: StrokeLineStyleType.dotted });
+        expect(mockedEditorApi.setShapeProperties).toHaveBeenCalledTimes(callsBefore + 1);
+        expect(mockedEditorApi.setShapeProperties).toHaveBeenCalledWith(
+            id,
+            JSON.stringify({ strokeLineStyle: { type: 'dotted' } }),
         );
     });
 

@@ -15,6 +15,10 @@ export interface ShapeProperties {
     strokeColor?: ColorUsage;
     strokeOverprint?: boolean;
     strokeWeight?: number;
+    /**
+     * @experimental This property is experimental and may be changed in the future.
+     */
+    strokeLineStyle?: StrokeLineStyle;
     allCornersSame?: boolean;
 }
 
@@ -22,7 +26,29 @@ export interface ShapeContainerProperties {
     enableStroke: boolean;
     strokeColor: ColorUsage;
     strokeWeight: number;
+    /**
+     * @experimental This property is experimental and may be changed in the future.
+     */
+    strokeLineStyle?: StrokeLineStyle;
     allCornersSame: boolean;
+}
+
+/**
+ * The type of a stroke line style.
+ * @experimental This type is experimental and may be changed in the future.
+ */
+export enum StrokeLineStyleType {
+    solid = 'solid',
+    dashed = 'dashed',
+    dotted = 'dotted',
+}
+
+/**
+ * The line style of a stroke.
+ * @experimental This type is experimental and may be changed in the future.
+ */
+export interface StrokeLineStyle {
+    type: StrokeLineStyleType;
 }
 
 export interface CornerRadiusUpdateModel {
