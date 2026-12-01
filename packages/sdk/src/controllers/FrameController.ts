@@ -528,6 +528,8 @@ export class FrameController {
      * @param imageFrameId the id of the imageFrame where an image needs to be assigned to
      * @param url A valid image uri
      * @returns
+     * @deprecated Setting an image from a plain url should no longer be used. Use
+     * {@link FrameController.setImageFromConnector} or {@link FrameController.setImageFromBrandkitMedia} instead.
      */
     setImageFromUrl = async (imageFrameId: Id, url: string) => {
         const source: ImageFrameUrlSource = { url: url, type: ImageSourceTypeEnum.url };
