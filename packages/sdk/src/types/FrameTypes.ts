@@ -107,6 +107,9 @@ export type ShapeFrame = {
         enableStroke: boolean;
         strokeWeight: number;
         strokeColor: ColorUsage;
+        /**
+         * @experimental This property is experimental and may be changed in the future.
+         */
         strokeLineStyle?: StrokeLineStyle;
         allCornersSame: boolean;
         fillOverprint: boolean;

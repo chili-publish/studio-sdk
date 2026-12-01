@@ -31,7 +31,7 @@ import {
     VerticalAlign,
 } from '../types/FrameTypes';
 import { GradientDeltaUpdate, GradientUpdate } from '../types/GradientStyleTypes';
-import { ShapeType, ShapeFrameSource } from '../types/ShapeTypes';
+import { ShapeType, ShapeFrameSource, StrokeLineStyle } from '../types/ShapeTypes';
 import { TextContent, TextRange } from '../types/TextContentTypes';
 import { getEditorResponseData } from '../utils/EditorResponseData';
 import { ShapeController } from './ShapeController';
@@ -827,6 +827,16 @@ export class FrameController {
      */
     setShapeFrameStrokeWeight = async (shapeFrameId: Id, strokeWeight: number) => {
         return this.shapeController.setStrokeWeight(shapeFrameId, strokeWeight);
+    };
+
+    /**
+     * This method will set the stroke line style of a specified shape frame or image frame container.
+     * @param shapeFrameId the id of the shape frame or image frame that needs to get updated.
+     * @param strokeLineStyle the new stroke line style, e.g. `{ type: StrokeLineStyleType.dashed }`.
+     * @experimental This method is experimental and may be changed in the future.
+     */
+    setShapeFrameStrokeLineStyle = async (shapeFrameId: Id, strokeLineStyle: StrokeLineStyle) => {
+        return this.shapeController.setStrokeLineStyle(shapeFrameId, strokeLineStyle);
     };
 
     /**

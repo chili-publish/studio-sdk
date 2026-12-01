@@ -69,7 +69,7 @@ describe('ShapeController', () => {
 
         it('Should be possible to set the stroke line style', async () => {
             const callsBefore = (mockedEditorApi.setShapeProperties as jest.Mock).mock.calls.length;
-            await mockedShapeController.setStrokeLineStyle(id, StrokeLineStyleType.dashed);
+            await mockedShapeController.setStrokeLineStyle(id, { type: StrokeLineStyleType.dashed });
             expect(mockedEditorApi.setShapeProperties).toHaveBeenCalledTimes(callsBefore + 1);
             expect(mockedEditorApi.setShapeProperties).toHaveBeenCalledWith(
                 id,
