@@ -81,10 +81,14 @@ jobs:
         run: |
           path=packages/sdk/upload/latest
           versionpath=packages/sdk/upload/${{ steps.package-version.outputs.current-version}}
+          minorversion=$(echo ${{ steps.package-version.outputs.current-version}} | grep -o "^[0-9]\+\.[0-9]\+")
+          minorlatestpath=packages/sdk/upload/$minorversion/latest
           mkdir -p ${path%"/merge"}
           cp -R packages/sdk/_bundles/* ${path%"/merge"}
           mkdir -p ${versionpath%"/merge"}
           cp -R packages/sdk/_bundles/* ${versionpath%"/merge"}
+          mkdir -p ${minorlatestpath%"/merge"}
+          cp -R packages/sdk/_bundles/* ${minorlatestpath%"/merge"}
       - name: pack type declarations next to the bundles
         run: node cicd.js sdk node scripts/pack-types.js upload
       - name: Azure Login
