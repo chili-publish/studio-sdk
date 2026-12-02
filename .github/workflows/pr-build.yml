@@ -71,6 +71,8 @@ jobs:
       - name: copy bundles
         run: |
           cp -R packages/sdk/_bundles packages/sdk/upload/dev-packages/${{ github.event.pull_request.number }}
+      - name: pack type declarations next to the bundles
+        run: node cicd.js sdk node scripts/pack-types.js upload
       - name: Azure Login
         if: github.actor != 'dependabot[bot]'
         uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c # v3.0.2
