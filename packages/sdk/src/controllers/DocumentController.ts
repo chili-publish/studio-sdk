@@ -62,11 +62,19 @@ export class DocumentController {
      * specific version stays that version, and the latest version becomes the version that is the newest at this
      * moment. Nothing is stored: save the project from `getCurrentState`.
      *
-     * The project's `templateId` is the value of `WellKnownConfigurationKeys.GraFxStudioTemplateId`, so set it
-     * first. The method sets `WellKnownConfigurationKeys.GraFxStudioDocumentType` to `project`.
+     * Configure the editor for projects first: set `WellKnownConfigurationKeys.GraFxStudioDocumentType` to
+     * `project`, otherwise the method fails before anything is loaded and the current document stays. The
+     * project's `templateId` is the value of `WellKnownConfigurationKeys.GraFxStudioTemplateId`, so set it first
+     * too.
      *
-     * When the latest version of a component can't be resolved, for example because the component has no saved
-     * versions, the method fails and no document is loaded afterwards.
+     * The latest version of a component is resolved through the components connector of the template, so that
+     * connector must be ready when the method is called: configure it (e.g. its headers through
+     * `ConnectorController.configure`) before the call, not after the document is loaded. A components connector
+     * that isn't ready fails the method.
+     *
+     * When the method fails while loading, for example because the latest version of a component can't be resolved
+     * or the component has no saved versions, no document is loaded afterwards: a project that would follow the
+     * latest version is never left loaded.
      *
      * `DocumentLoadOptions.keepConnectors` works as in `load`.
      *
