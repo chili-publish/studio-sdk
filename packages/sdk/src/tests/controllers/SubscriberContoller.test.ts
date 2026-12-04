@@ -590,6 +590,12 @@ describe('SubscriberController', () => {
     it('should be possible to subscribe to onDocumentIssueListChanged', async () => {
         const documentIssues: DocumentIssue[] = [
             { fontId: 'fontId', name: 'fontName', type: DocumentIssueTypeEnum.fontLoading },
+            { variableId: 'variableId', type: DocumentIssueTypeEnum.dataSourceUnavailable },
+            {
+                variableId: 'variableId',
+                componentFrameId: 'componentFrameId',
+                type: DocumentIssueTypeEnum.dataSourceUnconfigured,
+            },
         ];
         await mockedSubscriberController.onDocumentIssueListChanged(JSON.stringify(documentIssues));
 
