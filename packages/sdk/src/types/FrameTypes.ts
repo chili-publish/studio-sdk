@@ -61,6 +61,10 @@ export type ImageFrameVariableSource = {
     id: Id;
 };
 
+/**
+ * @deprecated Setting an image from a plain url should no longer be used. Use `ImageFrameConnectorSource` or
+ * `ImageFrameBrandkitMediaSource` instead.
+ */
 export type ImageFrameUrlSource = {
     type: ImageSourceTypeEnum.url;
     url: string;
@@ -332,6 +336,9 @@ export enum AutoGrowDirection {
 }
 
 export enum ImageSourceTypeEnum {
+    /**
+     * @deprecated Setting an image from a plain url should no longer be used. Use `connector` or `brandKitMedia` instead.
+     */
     url = 'url',
     variable = 'variable',
     connector = 'connector',
