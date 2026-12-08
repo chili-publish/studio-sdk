@@ -4,7 +4,7 @@ import { getEditorResponseData } from '../utils/EditorResponseData';
 
 /**
  * The TextStyleController is responsible for all communication regarding text styles.
- * Methods inside this controller can be called by `window.SDK.textStyle.{method-name}`
+ * Methods inside this controller can be called by `window.SDK.textSelection.{method-name}`
  */
 export class TextStyleController {
     /**

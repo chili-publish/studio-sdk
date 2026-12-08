@@ -1,5 +1,6 @@
 import { TextStyleController } from '../../controllers/TextStyleController';
 import { EditorAPI } from '../../types/CommonTypes';
+import { SelectedTextStyles, TextStyleUpdateType } from '../../types/TextStyleTypes';
 import { castToEditorResponse, getEditorResponseData } from '../../utils/EditorResponseData';
 
 describe('TextStyleController', () => {
@@ -23,10 +24,20 @@ describe('TextStyleController', () => {
     });
 
     it('Should call set of EditorAPI successfully', async () => {
-        const style = { FONT_SIZE: { value: 34 } };
-        await mockedTextStyleController.set(style);
+        await mockedTextStyleController.set({ [SelectedTextStyles.FONT_SIZE]: { value: 34 } });
         expect(mockEditorApi.selectedTextStyleDeltaUpdate).toHaveBeenCalledTimes(1);
-        expect(mockEditorApi.selectedTextStyleDeltaUpdate).toHaveBeenCalledWith(JSON.stringify(style));
+        expect(mockEditorApi.selectedTextStyleDeltaUpdate).toHaveBeenCalledWith('{"fontSize":{"value":34}}');
+    });
+
+    it('Should key the style update by the property names the engine applies', async () => {
+        await mockedTextStyleController.set({ fontSize: { value: 72 }, textAlign: { value: 'center' } });
+        expect(mockEditorApi.selectedTextStyleDeltaUpdate).toHaveBeenLastCalledWith(
+            '{"fontSize":{"value":72},"textAlign":{"value":"center"}}',
+        );
+
+        // @ts-expect-error The enum's member names are not keys the engine applies.
+        const memberNames: TextStyleUpdateType = { FONT_SIZE: { value: 72 } };
+        expect(memberNames).toBeDefined();
     });
 
     it('Should call removeSelected of EditorAPI successfully', async () => {
