@@ -12,6 +12,8 @@ import {
     ShapeType,
     ShapeContainerProperties,
     StrokeLineStyle,
+    StrokeAlignment,
+    StrokeLineJoin,
 } from './ShapeTypes';
 
 export type FrameLayoutType = {
@@ -115,6 +117,14 @@ export type ShapeFrame = {
          * @experimental This property is experimental and may be changed in the future.
          */
         strokeLineStyle?: StrokeLineStyle;
+        /**
+         * @experimental This property is experimental and may be changed in the future.
+         */
+        strokeAlignment?: StrokeAlignment;
+        /**
+         * @experimental This property is experimental and may be changed in the future.
+         */
+        strokeJoin?: StrokeLineJoin;
         allCornersSame: boolean;
         fillOverprint: boolean;
         strokeOverprint: boolean;

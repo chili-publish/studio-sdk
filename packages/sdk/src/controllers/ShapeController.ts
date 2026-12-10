@@ -91,7 +91,8 @@ export class ShapeController {
     /**
      * This method will set the stroke line style of a specified shape frame or image frame container.
      * @param id the id of the shape frame or image frame that needs to get updated.
-     * @param strokeLineStyle the new stroke line style, e.g. `{ type: StrokeLineStyleType.dashed }`.
+     * @param strokeLineStyle the new stroke line style, e.g. `{ pattern: [{ dash: 4, gap: 3 }] }`.
+     * Throws for more than 3 pairs, a negative or non-finite length or a 0/0 pair.
      * @experimental This method is experimental and may be changed in the future.
      */
     setStrokeLineStyle = async (id: Id, strokeLineStyle: StrokeLineStyle) => {

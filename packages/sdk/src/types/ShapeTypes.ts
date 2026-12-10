@@ -19,6 +19,16 @@ export interface ShapeProperties {
      * @experimental This property is experimental and may be changed in the future.
      */
     strokeLineStyle?: StrokeLineStyle;
+    /**
+     * Where the stroke lies relative to the path. Default `center`.
+     * @experimental This property is experimental and may be changed in the future.
+     */
+    strokeAlignment?: StrokeAlignment;
+    /**
+     * How two segments of the stroke are joined at a corner. Default `miter`.
+     * @experimental This property is experimental and may be changed in the future.
+     */
+    strokeJoin?: StrokeLineJoin;
     allCornersSame?: boolean;
 }
 
@@ -30,25 +40,90 @@ export interface ShapeContainerProperties {
      * @experimental This property is experimental and may be changed in the future.
      */
     strokeLineStyle?: StrokeLineStyle;
+    /**
+     * Where the stroke lies relative to the path. Default `center`.
+     * @experimental This property is experimental and may be changed in the future.
+     */
+    strokeAlignment?: StrokeAlignment;
+    /**
+     * How two segments of the stroke are joined at a corner. Default `miter`.
+     * @experimental This property is experimental and may be changed in the future.
+     */
+    strokeJoin?: StrokeLineJoin;
     allCornersSame: boolean;
 }
 
 /**
- * The type of a stroke line style.
+ * The cap of each dash of a stroke line style pattern.
  * @experimental This type is experimental and may be changed in the future.
  */
-export enum StrokeLineStyleType {
-    solid = 'solid',
-    dashed = 'dashed',
-    dotted = 'dotted',
+export enum StrokeLineCap {
+    butt = 'butt',
+    round = 'round',
+    square = 'square',
 }
 
 /**
- * The line style of a stroke.
+ * Where a stroke line style pattern starts.
+ * - `fit`: every corner gets the middle of the first dash, the gaps between two corners flex.
+ * - `exact`: the pattern runs from the start of the path, corners fall where they fall.
+ * @experimental This type is experimental and may be changed in the future.
+ */
+export enum StrokeCorners {
+    fit = 'fit',
+    exact = 'exact',
+}
+
+/**
+ * Where the stroke lies relative to the path. Applies to every stroke, solid included.
+ * @experimental This type is experimental and may be changed in the future.
+ */
+export enum StrokeAlignment {
+    inside = 'inside',
+    center = 'center',
+    outside = 'outside',
+}
+
+/**
+ * How two segments of the stroke are joined at a corner. Applies to every stroke, solid included.
+ * @experimental This type is experimental and may be changed in the future.
+ */
+export enum StrokeLineJoin {
+    miter = 'miter',
+    round = 'round',
+    bevel = 'bevel',
+}
+
+/**
+ * One dash and the gap after it, in stroke weights.
+ * @experimental This type is experimental and may be changed in the future.
+ */
+export interface StrokeDashPair {
+    dash: number;
+    gap: number;
+}
+
+/**
+ * The line style of a stroke: its dash pattern, the cap of the dashes and where the pattern starts.
+ * Alignment and join are separate stroke properties (`strokeAlignment`, `strokeJoin`).
+ *
+ * The style stores values only, never the name of a preset. A missing value takes its default,
+ * so `{}` is a solid stroke. Setting a style replaces the whole style.
+ *
+ * - `pattern`: 0 to 3 dash/gap pairs, in stroke weights. Lengths are finite and >= 0, a pair is not 0/0.
+ *   An empty pattern is a solid stroke. Default `[]`.
+ *   The cap adds to the dash and the gap is not shortened, a dash of 0 with a round or square cap is a dot.
+ * - `cap`: default `butt`. Used by the pattern only.
+ * - `corners`: default `fit`. Used by the pattern only.
+ *
+ * Examples: dashed `{ pattern: [{ dash: 4, gap: 3 }] }`,
+ * dotted `{ pattern: [{ dash: 0, gap: 2 }], cap: StrokeLineCap.round }`.
  * @experimental This type is experimental and may be changed in the future.
  */
 export interface StrokeLineStyle {
-    type: StrokeLineStyleType;
+    pattern?: StrokeDashPair[];
+    cap?: StrokeLineCap;
+    corners?: StrokeCorners;
 }
 
 export interface CornerRadiusUpdateModel {
