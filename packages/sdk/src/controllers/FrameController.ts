@@ -17,6 +17,7 @@ import {
     FrameConstraints,
     FrameConstraintsDeltaUpdate,
     FrameLayoutType,
+    FrameSubjectArea,
     FrameType,
     FrameTypeEnum,
     IdSetManagedConstraint,
@@ -365,6 +366,9 @@ export class FrameController {
 
     /**
      * This method will reset the fitMode, position and crop properties of a specific frame to its original value
+     *
+     * On a child layout, the frame inherits the whole fit of the parent layout again, including the parent's
+     * subject area (or none): a subject area set on the child layout with `setImageFrameSubjectArea` is removed.
      * @param id the id of the frame that needs to get reset
      * @returns
      */
@@ -553,6 +557,10 @@ export class FrameController {
 
     /**
      * This method will set the fitMode property of a specified image frame.
+     *
+     * Setting the fit mode removes the frame's subject area, for every fit mode, also when the frame is already in
+     * that mode. To use a subject area, set the fit mode first and then the subject area
+     * (`setImageFrameSubjectArea`).
      * @param imageFrameId the id of the imageFrame that needs to get updated.
      * @param fitMode the new fitMode that you want to set to the imageFrame.
      * @returns
@@ -588,6 +596,112 @@ export class FrameController {
         return res
             .setImageFrameSmartCropSettings(imageFrameId, JSON.stringify(settings))
             .then((result) => getEditorResponseData<null>(result));
+    };
+
+    /**
+     * This method returns the subject area of an image frame on the selected layout: the part of the frame where
+     * smart crop places the image's subject. It is the frame's own subject area on that layout, or the one it
+     * inherits from a parent layout. It returns `null` when the frame has no subject area; smart crop then uses the
+     * whole frame.
+     *
+     * The values are relative to the frame: (0, 0) is the frame's top-left corner and (1, 1) its bottom-right
+     * corner. They can be below 0 or above 1 when the area extends past the frame's edges. See `FrameSubjectArea`.
+     *
+     * Errors: 403110 when no document is loaded, 201001 when no frame has this id, 402058 when the frame is not an
+     * image frame.
+     *
+     * Needs an engine version that has this method. With an older engine, the call rejects with a `TypeError`
+     * (`getImageFrameSubjectArea is not a function`); other calls keep working.
+     * @param imageFrameId the id of the image frame
+     * @returns the subject area, or `null` when the frame has none
+     */
+    getImageFrameSubjectArea = async (imageFrameId: Id) => {
+        const res = await this.#editorAPI;
+        return res
+            .getImageFrameSubjectArea(imageFrameId)
+            .then((result) => getEditorResponseData<FrameSubjectArea | null>(result));
+    };
+
+    /**
+     * This method sets the subject area of an image frame on the selected layout: the part of the frame where
+     * smart crop places the image's subject.
+     *
+     * Coordinates: the values are relative to the frame. (0, 0) is the frame's top-left corner and (1, 1) its
+     * bottom-right corner, whatever the frame's size: `{ left: 0, top: 0, width: 0.5, height: 1 }` is the left
+     * half of the frame. The area may extend past the frame's edges. The values are used as given: they are not
+     * snapped to the frame's edges.
+     *
+     * Validation, before anything changes (on failure the frame is unchanged):
+     * - `left`, `top`, `width` and `height` are required finite numbers (error 604005; 604007 when the subject
+     *   area is not an object);
+     * - `width` and `height` must be greater than 0 (error 403915);
+     * - the area must cover at least 10% of the frame's width and 10% of its height, the same limit as on canvas
+     *   (error 403916). The covered part of the width is `min(left + width, 1) - max(left, 0)`, and the same for
+     *   the height with `top`.
+     *
+     * The fit mode does not change: a frame in fill, fit or manual crop mode keeps that mode (and a manual crop
+     * keeps its crop). The subject area is only used while the frame is in smart crop mode.
+     *
+     * Order with other calls:
+     * - Set the fit mode first, then the subject area: `setImageFrameFitMode` removes the subject area, for every
+     *   fit mode, also when the frame is already in that mode.
+     * - `resetImageFrameFitMode` on a child layout removes the child's subject area: the layout inherits the
+     *   parent layout's whole fit again.
+     * - `applySubjectMode` replaces the subject area with the one drawn on canvas. Setting the subject area while
+     *   subject mode runs on this frame ends subject mode without saving the drawn area.
+     * - Kept: resizing the frame, replacing its image, `setImageFrameFitModePosition`,
+     *   `setImageFrameSmartCropSettings` and `setSmartCropSubjectId` keep the subject area.
+     *
+     * Layouts: the subject area is part of the frame's fit, which is set per layout. On a child layout, this call
+     * makes the fit that layout's own: later fit changes on the parent layout no longer reach it, until
+     * `resetImageFrameFitMode`.
+     *
+     * Restrictions: like the other SDK setters, this method does not check end-user restrictions. End users can't
+     * change the subject area on canvas, so a caller acting for an end user should not change it either.
+     *
+     * Undo: one undo step. Setting the subject area the frame already has changes nothing and adds no undo step.
+     *
+     * Errors: 403110 when no document is loaded, 604007 / 604005 / 403915 / 403916 (see Validation), 201001 when
+     * no frame has this id, 402058 when the frame is not an image frame.
+     *
+     * Needs an engine version that has this method. With an older engine, the call rejects with a `TypeError`
+     * (`setImageFrameSubjectArea is not a function`); other calls keep working.
+     * @param imageFrameId the id of the image frame
+     * @param subjectArea the subject area, relative to the frame
+     * @returns
+     */
+    setImageFrameSubjectArea = async (imageFrameId: Id, subjectArea: FrameSubjectArea) => {
+        const res = await this.#editorAPI;
+        return res
+            .setImageFrameSubjectArea(imageFrameId, JSON.stringify(subjectArea))
+            .then((result) => getEditorResponseData<null>(result));
+    };
+
+    /**
+     * This method removes the subject area of an image frame on the selected layout. The frame then has no
+     * subject area, like a frame where none was ever set, and smart crop uses the whole frame. The fit mode does
+     * not change.
+     *
+     * Layouts: on a child layout, this call makes the fit that layout's own (without a subject area): later fit
+     * changes on the parent layout no longer reach it, until `resetImageFrameFitMode`.
+     *
+     * Restrictions: like the other SDK setters, this method does not check end-user restrictions. End users can't
+     * change the subject area on canvas, so a caller acting for an end user should not change it either.
+     *
+     * Undo: one undo step. On a frame without a subject area it changes nothing and adds no undo step. Clearing
+     * while subject mode runs on this frame ends subject mode without saving the drawn area.
+     *
+     * Errors: 403110 when no document is loaded, 201001 when no frame has this id, 402058 when the frame is not an
+     * image frame.
+     *
+     * Needs an engine version that has this method. With an older engine, the call rejects with a `TypeError`
+     * (`clearImageFrameSubjectArea is not a function`); other calls keep working.
+     * @param imageFrameId the id of the image frame
+     * @returns
+     */
+    clearImageFrameSubjectArea = async (imageFrameId: Id) => {
+        const res = await this.#editorAPI;
+        return res.clearImageFrameSubjectArea(imageFrameId).then((result) => getEditorResponseData<null>(result));
     };
 
     /**
@@ -939,6 +1053,10 @@ export class FrameController {
 
     /**
      * This method will make the specified image frame go into subject mode.
+     *
+     * Subject mode draws the frame's subject area on canvas. Without the canvas, read, set and clear it with
+     * `getImageFrameSubjectArea`, `setImageFrameSubjectArea` and `clearImageFrameSubjectArea`; setting or clearing
+     * it while subject mode runs on the frame ends subject mode without saving the drawn area.
      * @param id the id of a specific image frame
      * @returns
      */
@@ -949,6 +1067,7 @@ export class FrameController {
 
     /**
      * This method will exit subject mode while saving the applied subject area.
+     * The saved area replaces the frame's subject area, also one set with `setImageFrameSubjectArea`.
      * @returns
      */
     applySubjectMode = async () => {

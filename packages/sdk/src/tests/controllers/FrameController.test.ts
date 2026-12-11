@@ -13,6 +13,7 @@ import {
     FrameAnchorProperties,
     FrameAnchorTarget,
     FrameAnchorType,
+    FrameSubjectArea,
     FrameTypeEnum,
     ImageSourceTypeEnum,
     LATEST_SMART_CROP_VERSION,
@@ -116,6 +117,10 @@ const mockedEditorApi: EditorAPI = {
     setFrameContainerShape: async () => getEditorResponseData(castToEditorResponse(null)),
     setFrameContainerProperties: async () => getEditorResponseData(castToEditorResponse(null)),
     setImageFrameSmartCropSettings: async () => getEditorResponseData(castToEditorResponse(null)),
+    getImageFrameSubjectArea: async () =>
+        getEditorResponseData(castToEditorResponse({ left: 0, top: 0, width: 0.5, height: 1 })),
+    setImageFrameSubjectArea: async () => getEditorResponseData(castToEditorResponse(null)),
+    clearImageFrameSubjectArea: async () => getEditorResponseData(castToEditorResponse(null)),
 };
 
 beforeEach(() => {
@@ -200,6 +205,9 @@ beforeEach(() => {
     jest.spyOn(mockedEditorApi, 'setFrameContainerShape');
     jest.spyOn(mockedEditorApi, 'setFrameContainerProperties');
     jest.spyOn(mockedEditorApi, 'setImageFrameSmartCropSettings');
+    jest.spyOn(mockedEditorApi, 'getImageFrameSubjectArea');
+    jest.spyOn(mockedEditorApi, 'setImageFrameSubjectArea');
+    jest.spyOn(mockedEditorApi, 'clearImageFrameSubjectArea');
 
     id = mockSelectFrame.id;
 });
@@ -718,6 +726,23 @@ describe('FrameController', () => {
         await mockedFrameController.setImageFrameSmartCropSettings(id, settings);
         expect(mockedEditorApi.setImageFrameSmartCropSettings).toHaveBeenCalledTimes(1);
         expect(mockedEditorApi.setImageFrameSmartCropSettings).toHaveBeenCalledWith(id, JSON.stringify(settings));
+    });
+    it('Should be possible to get the image frame subject area', async () => {
+        const response = await mockedFrameController.getImageFrameSubjectArea(id);
+        expect(mockedEditorApi.getImageFrameSubjectArea).toHaveBeenCalledTimes(1);
+        expect(mockedEditorApi.getImageFrameSubjectArea).toHaveBeenCalledWith(id);
+        expect(response.parsedData).toStrictEqual({ left: 0, top: 0, width: 0.5, height: 1 });
+    });
+    it('Should be possible to set the image frame subject area', async () => {
+        const subjectArea: FrameSubjectArea = { left: -0.25, top: 0, width: 0.75, height: 1 };
+        await mockedFrameController.setImageFrameSubjectArea(id, subjectArea);
+        expect(mockedEditorApi.setImageFrameSubjectArea).toHaveBeenCalledTimes(1);
+        expect(mockedEditorApi.setImageFrameSubjectArea).toHaveBeenCalledWith(id, JSON.stringify(subjectArea));
+    });
+    it('Should be possible to clear the image frame subject area', async () => {
+        await mockedFrameController.clearImageFrameSubjectArea(id);
+        expect(mockedEditorApi.clearImageFrameSubjectArea).toHaveBeenCalledTimes(1);
+        expect(mockedEditorApi.clearImageFrameSubjectArea).toHaveBeenCalledWith(id);
     });
     it('Should keep LATEST_SMART_CROP_VERSION in sync with SmartCropVersion enum', async () => {
         const latest = Object.values(SmartCropVersion).reduce((a, b) =>

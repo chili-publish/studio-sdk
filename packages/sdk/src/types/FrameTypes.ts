@@ -670,3 +670,24 @@ export enum SmartCropAxisBias {
     center = 'center',
     end = 'end',
 }
+
+/**
+ * The subject area of an image frame: the part of the frame where smart crop places the image's subject.
+ *
+ * The four values are relative to the frame: (0, 0) is the frame's top-left corner and (1, 1) its bottom-right
+ * corner, whatever the frame's size. `{ left: 0, top: 0, width: 0.5, height: 1 }` is the left half of the frame.
+ * Because the values are relative, resizing the frame keeps the subject area where it is in the frame.
+ *
+ * The area may extend past the frame's edges (values below 0 or above 1), as long as it covers at least 10% of
+ * the frame's width and 10% of its height. See `FrameController.setImageFrameSubjectArea`.
+ */
+export type FrameSubjectArea = {
+    /** The area's left edge, as a fraction of the frame's width, from the frame's left edge. */
+    left: number;
+    /** The area's top edge, as a fraction of the frame's height, from the frame's top edge. */
+    top: number;
+    /** The area's width, as a fraction of the frame's width. Greater than 0. */
+    width: number;
+    /** The area's height, as a fraction of the frame's height. Greater than 0. */
+    height: number;
+};
