@@ -23,6 +23,7 @@ import {
     IdSetManagedConstraint,
     ImageFrameBrandkitMediaSource,
     ImageFrameConnectorSource,
+    ImageFrameManualCrop,
     ImageFrameSource,
     ImageFrameUrlSource,
     ImageSourceTypeEnum,
@@ -219,7 +220,9 @@ export class FrameController {
     };
 
     /**
-     * This method will set the height of a specific frame
+     * This method will set the height of a specific frame     *
+     * On an image frame with a manual crop, resizing scales the crop to cover the new size, centered: resize the
+     * frame first, then set the crop (`setImageFrameManualCrop`).
      * @param id the id of a specific frame
      * @param height the string value that will be calculated (f.e. 1+1 will result in 2) The notation is in pixels
      * @returns
@@ -241,7 +244,9 @@ export class FrameController {
     };
 
     /**
-     * This method will set the width of a specific frame
+     * This method will set the width of a specific frame     *
+     * On an image frame with a manual crop, resizing scales the crop to cover the new size, centered: resize the
+     * frame first, then set the crop (`setImageFrameManualCrop`).
      * @param id the id of a specific frame
      * @param width the string value that will be calculated (f.e. 1+1 will result in 2) The notation is in pixels
      * @returns
@@ -368,7 +373,8 @@ export class FrameController {
      * This method will reset the fitMode, position and crop properties of a specific frame to its original value
      *
      * On a child layout, the frame inherits the whole fit of the parent layout again, including the parent's
-     * subject area (or none): a subject area set on the child layout with `setImageFrameSubjectArea` is removed.
+     * subject area and manual crop (or none): a subject area or crop set on the child layout with
+     * `setImageFrameSubjectArea` or `setImageFrameManualCrop` is removed.
      * @param id the id of the frame that needs to get reset
      * @returns
      */
@@ -511,7 +517,10 @@ export class FrameController {
     };
 
     /**
-     * This method will assign an image from a mediaConnector to the correct ImageFrame
+     * This method will assign an image from a mediaConnector to the correct ImageFrame     *
+     * Replacing the image keeps a manual crop's rectangle in the frame: with an image of another aspect ratio, the
+     * frame no longer shows the same part and the image may be distorted. Set the image first, then the crop
+     * (`setImageFrameManualCrop`).
      * @param id Unique Id of the media connector
      * @param imageFrameId the id of the imageFrame where an image needs to be assigned to
      * @param assetId Unique id of the asset that you want to assign to the imageFrame
@@ -528,7 +537,10 @@ export class FrameController {
 
     /**
      * This method will assign an image from url to the correct ImageFrame
-     * Make sure the url can be accessed by the editor.
+     * Make sure the url can be accessed by the editor.     *
+     * Replacing the image keeps a manual crop's rectangle in the frame: with an image of another aspect ratio, the
+     * frame no longer shows the same part and the image may be distorted. Set the image first, then the crop
+     * (`setImageFrameManualCrop`).
      * @param imageFrameId the id of the imageFrame where an image needs to be assigned to
      * @param url A valid image uri
      * @returns
@@ -545,7 +557,10 @@ export class FrameController {
     };
 
     /**
-     * This method will set the image source of an image frame to a brandkit media
+     * This method will set the image source of an image frame to a brandkit media     *
+     * Replacing the image keeps a manual crop's rectangle in the frame: with an image of another aspect ratio, the
+     * frame no longer shows the same part and the image may be distorted. Set the image first, then the crop
+     * (`setImageFrameManualCrop`).
      * @param imageFrameId the id of the imageFrame where an image needs to be assigned to
      * @param name the name of the brandkit media which contains the image
      * @returns
@@ -561,6 +576,10 @@ export class FrameController {
      * Setting the fit mode removes the frame's subject area, for every fit mode, also when the frame is already in
      * that mode. To use a subject area, set the fit mode first and then the subject area
      * (`setImageFrameSubjectArea`).
+     *
+     * Setting the fit mode also removes the frame's manual crop, for every fit mode, manual crop included. To crop
+     * the image, call `setImageFrameManualCrop` after any fit mode change: it switches the frame to manual crop by
+     * itself.
      * @param imageFrameId the id of the imageFrame that needs to get updated.
      * @param fitMode the new fitMode that you want to set to the imageFrame.
      * @returns
@@ -702,6 +721,103 @@ export class FrameController {
     clearImageFrameSubjectArea = async (imageFrameId: Id) => {
         const res = await this.#editorAPI;
         return res.clearImageFrameSubjectArea(imageFrameId).then((result) => getEditorResponseData<null>(result));
+    };
+
+    /**
+     * This method returns the manual crop of an image frame on the selected layout: the part of the image the frame
+     * shows, and the image's rotation. It is the frame's own crop on that layout, or the one it inherits from a
+     * parent layout, as the frame shows it at its current size. It returns `null` when the frame is not in manual
+     * crop mode (fill, fit or smart crop).
+     *
+     * The values are fractions of the image (see `ImageFrameManualCrop`): (0, 0) is the image's top-left corner and
+     * (1, 1) its bottom-right corner, measured as if the image were not rotated. `rotationDegrees` is the rotation
+     * shown on canvas: an image rotated 10° in crop mode reads back as 10. The result can be passed to
+     * `setImageFrameManualCrop` unchanged, for this frame or for another frame with the same image and the same
+     * aspect ratio.
+     *
+     * Errors: 403110 when no document is loaded, 201001 when no frame has this id, 402058 when the frame is not an
+     * image frame.
+     *
+     * Needs an engine version that has this method. With an older engine, the call rejects with a `TypeError`
+     * (`getImageFrameManualCrop is not a function`); other calls keep working.
+     * @param imageFrameId the id of the image frame
+     * @returns the manual crop, or `null` when the frame is not in manual crop mode
+     */
+    getImageFrameManualCrop = async (imageFrameId: Id) => {
+        const res = await this.#editorAPI;
+        return res
+            .getImageFrameManualCrop(imageFrameId)
+            .then((result) => getEditorResponseData<ImageFrameManualCrop | null>(result));
+    };
+
+    /**
+     * This method sets the manual crop of an image frame on the selected layout: which part of the image the frame
+     * shows, and the image's rotation. The frame switches to manual crop mode, as cropping on canvas does.
+     *
+     * Coordinates (see `ImageFrameManualCrop`): `x`, `y`, `width` and `height` are fractions of the image's width
+     * and height, measured as if the image were not rotated. (0, 0) is the image's top-left corner and (1, 1) its
+     * bottom-right corner: `{ x: 0, y: 0, width: 0.5, height: 0.5, rotationDegrees: 0 }` shows the top-left quarter
+     * of the image. Values below 0 or above 1 are allowed: the frame then shows past the image's edges.
+     * `rotationDegrees` turns the image clockwise around the area's center, which stays at the frame's center.
+     *
+     * Adjustments:
+     * - The frame's size and position never change. The area always fills the frame: when its aspect ratio (in
+     *   image pixels) doesn't match the frame's, it shrinks around its center until it does (it loses width when it
+     *   is too wide, height when it is too high). `getImageFrameManualCrop` then returns the shrunk area.
+     * - The fit mode becomes manual crop. The fit mode position, smart crop subject and subject area are removed,
+     *   as when cropping on canvas.
+     * - The crop is kept for the frame's current size: a later resize adjusts it (see Order).
+     *
+     * The engine needs the image's aspect ratio, so this call waits until the frame's image is loaded (at once
+     * when it is already shown).
+     *
+     * Validation, before anything changes (on failure the frame is unchanged):
+     * - `x`, `y`, `width`, `height` and `rotationDegrees` are required finite numbers (error 604005; 604007 when
+     *   the crop is not an object);
+     * - `width` and `height` must be greater than 0 (error 403917);
+     * - the frame must show an image (error 403008) that can be loaded (error 403918).
+     *
+     * Order with other calls:
+     * - Resize the frame first, then set the crop. Resizing a cropped frame (`setWidth`, `setHeight`, the size
+     *   resets, or anything else that resizes it) scales the crop to cover the new size, centered, so in the other
+     *   order the frame shows a different part than requested.
+     * - Set the image first, then the crop. Replacing the image (`setImageFromConnector`,
+     *   `setImageFromBrandkitMedia`, `setImageFromUrl`, or the value of the image variable the frame shows) keeps
+     *   the crop's rectangle in the frame: with an image of another aspect ratio, the frame no longer shows the
+     *   requested part and the image may be distorted. Set the crop again after replacing the image.
+     * - Set the fit mode first, then the crop. `setImageFrameFitMode` removes the crop, for every fit mode, manual
+     *   crop included. There is no need to set the manual crop fit mode first: this call does it.
+     * - `resetImageFrameFitMode` on a child layout removes the child's crop: the layout inherits the parent
+     *   layout's whole fit again.
+     * - `applyCropMode` replaces the crop with the one drawn on canvas. Setting the crop while crop mode runs on
+     *   this frame ends crop mode without saving the drawn crop.
+     *
+     * Layouts: the crop is part of the frame's fit, which is set per layout. On a child layout, this call makes the
+     * fit that layout's own: later fit changes on the parent layout no longer reach it, until
+     * `resetImageFrameFitMode`.
+     *
+     * Restrictions: like the other SDK setters, this method does not check end-user restrictions. Before setting a
+     * crop for an end user, check that the template allows cropping this frame: `getFrameConstraints(id)` and its
+     * `cropAllowed` value.
+     *
+     * Undo: one undo step, which restores the previous crop and fit mode. Setting again a crop this method already
+     * set changes nothing and adds no undo step.
+     *
+     * Errors: 403110 when no document is loaded, 604007 / 604005 / 403917 (see Validation), 201001 when no frame
+     * has this id, 402058 when the frame is not an image frame, 403008 when it shows no image, 403918 when its image
+     * can't be loaded, 605002 when the engine can't load images (the image-less web engine).
+     *
+     * Needs an engine version that has this method. With an older engine, the call rejects with a `TypeError`
+     * (`setImageFrameManualCrop is not a function`); other calls keep working.
+     * @param imageFrameId the id of the image frame
+     * @param crop the part of the image the frame shows, and the image's rotation
+     * @returns
+     */
+    setImageFrameManualCrop = async (imageFrameId: Id, crop: ImageFrameManualCrop) => {
+        const res = await this.#editorAPI;
+        return res
+            .setImageFrameManualCrop(imageFrameId, JSON.stringify(crop))
+            .then((result) => getEditorResponseData<null>(result));
     };
 
     /**
@@ -1012,6 +1128,10 @@ export class FrameController {
 
     /**
      * This method will make the specified image frame go into cropping mode.
+     *
+     * Crop mode draws the frame's crop on canvas. Without the canvas, read and set the manual crop with
+     * `getImageFrameManualCrop` and `setImageFrameManualCrop`; setting it while crop mode runs on the frame ends
+     * crop mode without saving the drawn crop.
      * @param id the id of a specific image frame
      * @param type the type of cropping mode to enter. Defaults to frameCrop.
      * @returns
@@ -1023,6 +1143,7 @@ export class FrameController {
 
     /**
      * This method will exit cropping mode while saving the applied crop.
+     * The saved crop replaces the frame's crop, also one set with `setImageFrameManualCrop`.
      * @returns
      */
     applyCropMode = async () => {

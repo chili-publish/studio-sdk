@@ -678,6 +678,10 @@ export class VariableController {
      * If the value is passing a context on an image variable value, it will be
      * available from the connector.
      *
+     * Replacing the value of an image variable keeps the manual crop's rectangle in the frames that show it: with
+     * an image of another aspect ratio, a frame no longer shows the same part and the image may be distorted. Set
+     * the image first, then the crop (`FrameController.setImageFrameManualCrop`).
+     *
      * @param id the id of the variable
      * @param value the new value of the variable
      * @returns
@@ -870,6 +874,9 @@ export class VariableController {
 
     /**
      * This method sets the value of an image variable along with its context in a single atomic operation
+     *
+     * Replacing the image keeps the manual crop's rectangle in the frames that show it: with an image of another
+     * aspect ratio, set the crop again (`FrameController.setImageFrameManualCrop`) after this call.
      * @param id the id of the image variable to update
      * @param value the new value of the image variable
      * @param context the context dictionary

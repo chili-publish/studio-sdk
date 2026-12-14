@@ -68,6 +68,7 @@ export type {
     SmartCropSettings,
     SmartCropSettingsV2,
     FrameSubjectArea,
+    ImageFrameManualCrop,
     ComponentFrame,
     ComponentGridFrame,
     ImageFrameBrandkitMediaSource,
