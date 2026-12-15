@@ -219,6 +219,10 @@ export type ResourceVersion = {
     id: Id;
     resourceType: string;
     resourceId: Id;
+    /**
+     * The version's title. Optional because versions created before GRAFX-7006 have no title.
+     */
+    title?: string | null;
     description: string | null;
 };
 
