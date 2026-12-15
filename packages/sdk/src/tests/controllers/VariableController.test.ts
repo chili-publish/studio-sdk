@@ -77,7 +77,7 @@ describe('VariableController', () => {
     const variableUsagesReport: VariableUsagesReport = {
         pages: ['page1', 'page2'],
         frames: ['frame1'],
-        actionTrigger: ['trigger1'],
+        actionTriggers: ['trigger1'],
         variables: ['var1', 'var2'],
         outputDataSource: true,
     };

@@ -94,7 +94,8 @@ export type ConnectorRegistration = ConnectorUrlRegistration | ConnectorGrafxReg
 export type ConnectorInstance = {
     id: Id;
     name: string;
-    iconUrl: string;
+    /** @deprecated Never sent by the engine. */
+    iconUrl?: string;
     source: ConnectorRegistration;
 };
 
@@ -130,6 +131,7 @@ export interface ConnectorToEngineMapping {
     /** @deprecated Use id instead. This property holds a string representation of the id in the form: var.<id> */
     value: string;
     id?: Id;
+    sourceField?: string; // for data source variables
     type: ConnectorMappingSource.variable;
     direction: ConnectorMappingDirection.connectorToEngine;
 }
@@ -387,16 +389,45 @@ export enum ConnectorSupportedAuth {
     OAuth2ResourceOwnerPassword = 'oAuth2ResourceOwnerPassword',
     OAuth2JwtBearer = 'oAuth2JwtBearer',
     None = 'none',
+    Chili = 'chili',
 }
+
+/**
+ * A mapping as the connector definition stores it.
+ */
+type ConnectorDefinitionMapping =
+    | {
+          name: string;
+          id?: Id;
+          sourceField?: string;
+          direction: ConnectorMappingDirection;
+          type: 'variable';
+      }
+    | {
+          name: string;
+          value: ContextDictionary[keyof ContextDictionary];
+          direction: ConnectorMappingDirection;
+          type: 'value';
+      };
 
 interface ConnectorDefinition {
     id: Id;
+    version: string;
     name: string;
-    type: ConnectorType;
     supportedAuthentication: {
         browser: ConnectorSupportedAuth[];
         server: ConnectorSupportedAuth[];
         integration: ConnectorSupportedAuth[];
     };
+    options: Record<string, unknown>;
+    mappings: ConnectorDefinitionMapping[];
+    type: ConnectorType;
+    script: string;
+    description: string;
+    default: boolean;
+    enabled: boolean;
+    allowedDomains: string[];
+    scriptSource: 'external' | 'defaultMedia' | 'defaultFonts' | 'urlConnectorMedia' | 'defaultComponents';
+    ownerType: 'user' | 'grafx' | 'builtIn';
     externalSourceId?: string | null;
 }

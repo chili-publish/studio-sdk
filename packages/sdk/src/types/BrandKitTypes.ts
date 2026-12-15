@@ -155,7 +155,8 @@ export type BrandKit = {
     id: string | null;
     version: string | null;
     name: string | null;
-    selectedThemeName: string | null;
+    /** @deprecated Never sent by the engine; the active theme name comes with the `brandKitThemeChanged` event. */
+    selectedThemeName?: string | null;
     colors: PropertyState<DocumentColor>[];
     gradients: PropertyState<DocumentGradient>[];
     fontFamilies: PropertyState<DocumentFontFamily>[];
@@ -163,5 +164,6 @@ export type BrandKit = {
     paragraphStyles: PropertyState<ParagraphStyle>[];
     media: PropertyState<BrandKitMedia>[];
     components: PropertyState<BrandKitComponent>[];
-    isAutoSync: boolean | null;
+    /** @deprecated Never sent by the engine. */
+    isAutoSync?: boolean | null;
 };

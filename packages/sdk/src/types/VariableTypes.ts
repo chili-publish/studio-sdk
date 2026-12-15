@@ -75,6 +75,7 @@ export interface ListVariableItem {
 
 export interface ListVariable extends Variable {
     items: string[];
+    removeParagraphIfEmpty: boolean;
     selected?: string;
     prefix?: ValueWithStyle;
     suffix?: ValueWithStyle;
@@ -119,9 +120,15 @@ export interface DateVariable extends Variable {
     suffix?: ValueWithStyle;
 }
 
-export type LongTextVariable = ShortTextVariable;
+export interface LongTextVariable extends Omit<ShortTextVariable, 'isDontBreak'> {
+    /** @deprecated Never sent by the engine for long text variables. */
+    isDontBreak?: boolean;
+}
 
-export type GroupVariable = Variable;
+export interface GroupVariable extends Omit<Variable, 'occurrences'> {
+    /** @deprecated Never sent by the engine for group variables. */
+    occurrences?: number;
+}
 
 export interface DataSourceVariable extends Variable {
     value?: DataSourceVariableSource;
@@ -132,6 +139,8 @@ export interface DataSourceVariable extends Variable {
 export interface RichTextVariable extends Variable {
     value: null;
     ruleSetId: string;
+    removeParagraphIfEmpty: boolean;
+    maxCharacters?: number;
 }
 
 export type DateRestriction = RelativeDate | AbsoluteDate;
@@ -318,7 +327,9 @@ export type VariableVisibilityConditionValue =
 export type VariableUsagesReport = {
     pages: Id[];
     frames: Id[];
-    actionTrigger: Id[];
+    actionTriggers: Id[];
+    /** @deprecated Never sent; use `actionTriggers`. */
+    actionTrigger?: Id[];
     variables: Id[];
     outputDataSource: boolean;
 };

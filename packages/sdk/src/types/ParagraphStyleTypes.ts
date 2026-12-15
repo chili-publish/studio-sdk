@@ -6,7 +6,8 @@ export type ParagraphStyle = {
     id: Id;
     name: string;
     fontKey: string;
-    fontStyle: string;
+    /** @deprecated Never sent by the engine. */
+    fontStyle?: string;
     fontSize: number;
     typographicCase: Case;
     kerningOn: boolean;
@@ -14,8 +15,12 @@ export type ParagraphStyle = {
     // the following properties are unit properties
     trackingLeft: number;
     trackingRight: number;
-    startIndent: string;
-    endIndent: string;
+    indentStart: string;
+    indentEnd: string;
+    /** @deprecated Never sent; use `indentStart`. */
+    startIndent?: string;
+    /** @deprecated Never sent; use `indentEnd`. */
+    endIndent?: string;
     spaceBefore: string;
     spaceAfter: string;
     textIndent: string;

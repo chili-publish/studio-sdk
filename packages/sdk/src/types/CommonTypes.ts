@@ -16,7 +16,7 @@ import { Layer } from './LayerTypes';
 import { LayoutListItemType, LayoutPropertiesType, LayoutWithFrameProperties, MeasurementUnit } from './LayoutTypes';
 import { Page, PageSize } from './PageTypes';
 import { ParagraphStyle } from './ParagraphStyleTypes';
-import { CornerRadiusUpdateModel } from './ShapeTypes';
+import { CornerRadiusUpdateModel, ShapeType } from './ShapeTypes';
 import { SelectedTextStyle } from './TextStyleTypes';
 import { Variable, VariableWithValue } from './VariableTypes';
 import { Viewport } from './ViewportTypes';
@@ -476,8 +476,11 @@ export interface HasOverrideState {
 export interface SelectedLayoutFrame {
     id: Id;
     name: string;
+    opacity: number;
     type: FrameTypeEnum;
     isVisible: boolean;
+    /** The shape type of a shape frame, `null` for the other frame types. */
+    shapeType: ShapeType | null;
 }
 
 export type PrivateData = Record<string, string>;

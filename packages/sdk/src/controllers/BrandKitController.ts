@@ -104,7 +104,7 @@ export class BrandKitController {
         const res = await this.#editorAPI;
         return res
             .addBrandKitMedia(name, remoteConnectorId, assetId)
-            .then((result) => getEditorResponseData<Id>(result));
+            .then((result) => getEditorResponseData<null>(result));
     };
 
     /**
@@ -176,11 +176,11 @@ export class BrandKitController {
     /**
      * This method enables or disables brand kit auto-sync
      * @param enableAutoSync boolean indicating auto-sync status
-     * @returns boolean indicating the result of the operation
+     * @returns
      */
     enableAutoSync = async (enableAutoSync: boolean) => {
         const res = await this.#editorAPI;
-        return res.enableBrandKitAutoSync(enableAutoSync).then((result) => getEditorResponseData<boolean>(result));
+        return res.enableBrandKitAutoSync(enableAutoSync).then((result) => getEditorResponseData<null>(result));
     };
 
     /**

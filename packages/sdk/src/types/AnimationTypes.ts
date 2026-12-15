@@ -84,8 +84,12 @@ export type BasicAnimationsEmphasisType = {
         shake?: {
             direction: ShakeDirections;
         };
+        /** @deprecated Never sent; the shake direction comes in `shake.direction`. */
         vertical?: boolean;
+        /** @deprecated Never sent; the shake direction comes in `shake.direction`. */
         horizontal?: boolean;
+        headShake?: boolean;
+        /** @deprecated Never sent; use `headShake`. */
         headshake?: boolean;
         swing?: boolean;
         tada?: boolean;
@@ -111,7 +115,8 @@ export type FrameAnimationPropertiesType = {
     from: number;
     to: number;
     basicAnimations: BasicAnimationsType;
-    advancedAnimations?: unknown; // TBI
+    /** @deprecated Never sent by the engine. */
+    advancedAnimations?: unknown;
 };
 export type FrameAnimationType = {
     animation: FrameAnimationPropertiesType;

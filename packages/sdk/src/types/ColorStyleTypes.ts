@@ -15,7 +15,7 @@ export enum ColorType {
     gray = 'gray',
     hsl = 'hsl',
     /**
-     * @deprecated Use spotCMYK or spotRGB instead
+     * @deprecated Never sent by the engine; use spotCMYK or spotRGB instead
      */
     spot = 'spot',
     spotCMYK = 'spotCMYK',

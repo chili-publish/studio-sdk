@@ -24,8 +24,10 @@ export type FrameLayoutType = {
     width: PropertyState<number>;
     height: PropertyState<number>;
     rotationDegrees: PropertyState<number>;
-    scaleX: PropertyState<number>;
-    scaleY: PropertyState<number>;
+    /** @deprecated Never sent by the engine. */
+    scaleX?: PropertyState<number>;
+    /** @deprecated Never sent by the engine. */
+    scaleY?: PropertyState<number>;
     isVisible: PropertyState<boolean>;
     fitMode: PropertyState<FitMode>;
     fitModePosition: PropertyState<FitModePosition>;
@@ -43,7 +45,9 @@ export type FrameLayoutType = {
     componentFit: PropertyState<ComponentFitEnum>;
 } | null;
 
-//Frame.image
+/**
+ * The properties every frame has. The frame getters answer the full {@link Frame} union.
+ */
 export type FrameType = {
     id: Id;
     name: string;
@@ -56,9 +60,44 @@ export type FrameType = {
 
 export type Frame = TextFrame | ImageFrame | ShapeFrame | BarcodeFrame | ComponentFrame | ComponentGridFrame;
 
+/**
+ * A point relative to the image (`0` to `1` on both axes).
+ */
+export type SmartCropPoint = {
+    x: number;
+    y: number;
+};
+
+/**
+ * A rectangle relative to the image (`0` to `1` on both axes).
+ */
+export type SmartCropArea = {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+};
+
+export type SmartCropSubjectType = {
+    subjectTypeId: string;
+    name?: string;
+    manualCropMetadata?: SmartCropData;
+};
+
+/**
+ * The smart crop analysis of an image frame's asset.
+ */
+export type SmartCropData = {
+    pointOfInterest: SmartCropPoint;
+    subjectArea: SmartCropArea;
+    subjectTypes?: SmartCropSubjectType[];
+};
+
 export type ImageFrameVariableSource = {
     type: ImageSourceTypeEnum.variable;
     id: Id;
+    /** Sent by the engine when the asset has smart crop data. */
+    smartCropData?: SmartCropData;
 };
 
 /**
@@ -68,17 +107,20 @@ export type ImageFrameVariableSource = {
 export type ImageFrameUrlSource = {
     type: ImageSourceTypeEnum.url;
     url: string;
+    smartCropData?: SmartCropData;
 };
 
 export type ImageFrameConnectorSource = {
     type: ImageSourceTypeEnum.connector;
     assetId: Id;
     id: Id;
+    smartCropData?: SmartCropData;
 };
 
 export type ImageFrameBrandkitMediaSource = {
     type: ImageSourceTypeEnum.brandKitMedia;
     name: string;
+    smartCropData?: SmartCropData;
 };
 
 export type ImageFrameSource =
@@ -133,12 +175,45 @@ export type ShapeFrame = {
     gradient?: GradientUsage;
 };
 
+/**
+ * Starts a paragraph. `style` holds the paragraph's local formatting in the document format.
+ */
+export type ParagraphTextFlowItem = {
+    type: 'paragraph';
+    paragraphStyleId?: Id;
+    style?: Record<string, unknown>;
+};
+
+/**
+ * Starts a span. `style` holds the span's local formatting in the document format.
+ */
+export type SpanTextFlowItem = {
+    type: 'span';
+    characterStyleId?: Id;
+    style?: Record<string, unknown>;
+};
+
+export type TextTextFlowItem = {
+    type: 'text';
+    text: string;
+};
+
+export type VariableTextFlowItem = {
+    type: 'variable';
+    id: Id;
+};
+
+/**
+ * One item of a text frame's `textContent`, in document order.
+ */
+export type TextFlowItem = ParagraphTextFlowItem | SpanTextFlowItem | TextTextFlowItem | VariableTextFlowItem;
+
 export type TextFrame = {
     id: Id;
     name: string;
     opacity: number;
     type: FrameTypeEnum.text;
-    textContent: string;
+    textContent: TextFlowItem[];
     paddingLeft: number;
     paddingTop: number;
     paddingRight: number;
@@ -148,9 +223,12 @@ export type TextFrame = {
     textDirection: TextDirection;
     flowDirection: FlowDirection;
     verticalAlign: VerticalAlign;
-    textStroke: boolean;
-    textStrokeWeight: number;
-    textStrokeColor: number;
+    /** @deprecated Never sent by the engine. */
+    textStroke?: boolean;
+    /** @deprecated Never sent by the engine. */
+    textStrokeWeight?: number;
+    /** @deprecated Never sent by the engine. */
+    textStrokeColor?: number;
     hasClippingPath: boolean;
     blendMode: BlendMode;
     dropShadowSettings?: DropShadowSettings;
@@ -167,7 +245,8 @@ export type BarcodeFrame = {
         enableBars: boolean;
         enableBackground: boolean;
         backgroundColor: ColorUsage;
-        enableBarColor: boolean;
+        /** @deprecated Never sent by the engine. */
+        enableBarColor?: boolean;
         barColor: ColorUsage;
         enableText: boolean;
         barHeight: number;
@@ -202,14 +281,14 @@ export type ComponentFrame = {
     opacity: number;
     type: FrameTypeEnum.component;
     blendMode: BlendMode;
-    src: ComponentSource;
+    src: ComponentFrameSource;
     variableMappings: VariableMapping[];
 
     /**
-     * @deprecated Use `componentFit` on frame properties instead. This property is deprecated and will be removed in a future version.
+     * @deprecated Never sent by the engine. Use `componentFit` on frame properties instead.
      * How the component fits within the frame.
      */
-    fitMode: ComponentFitEnum;
+    fitMode?: ComponentFitEnum;
 };
 
 export type ComponentGridFrame = {
@@ -219,7 +298,7 @@ export type ComponentGridFrame = {
     type: FrameTypeEnum.componentGrid;
     blendMode: BlendMode;
     dataSourceVariableId?: Id | null;
-    src?: ComponentSource | null;
+    src?: ComponentFrameSource | null;
     variableMappings: GridVariableMapping;
 };
 
@@ -233,6 +312,13 @@ export type ConnectorComponentSource = {
     type: ComponentSourceTypeEnum.connector;
     id: Id;
     assetId: Id | null;
+};
+
+/**
+ * A component source as the frame getters answer it: the source and the version of the component.
+ */
+export type ComponentFrameSource = ComponentSource & {
+    version: string;
 };
 
 export type VariableMapping = {
@@ -308,6 +394,7 @@ export type DropShadowSettings = {
     angleDegrees: number;
     blurRadius: number;
     color: ColorUsage;
+    angleType: 'local';
 };
 
 export interface ShadowSettingsDeltaUpdate {
@@ -366,6 +453,8 @@ export enum BarcodeSourceTypeEnum {
 export enum TextDirection {
     leftToRight = 'leftToRight',
     rightToLeft = 'rightToLeft',
+    auto = 'auto',
+    /** @deprecated Never sent by the engine; use `auto`. */
     weak = 'weak',
 }
 
@@ -384,6 +473,8 @@ export enum VerticalAlign {
 
 export enum BlendMode {
     normal = 'normal',
+    /** Only sent for frames of older stored documents. */
+    srcOver = 'srcOver',
     screen = 'screen',
     overlay = 'overlay',
     darken = 'darken',
@@ -507,8 +598,8 @@ export type FrameAnchorProperties = {
 };
 
 export type AnchorConfiguration = {
-    allowedTypes: Set<FrameAnchorType>;
-    allowedFrameIds: Set<Id>;
+    allowedTypes: FrameAnchorType[];
+    allowedFrameIds: Id[];
 };
 
 export type FrameConfiguration = {

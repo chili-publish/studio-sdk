@@ -73,6 +73,16 @@ export type {
     ImageFrameConnectorSource,
     ImageFrameVariableSource,
     ImageFrameUrlSource,
+    ComponentFrameSource,
+    SmartCropData,
+    SmartCropPoint,
+    SmartCropArea,
+    SmartCropSubjectType,
+    TextFlowItem,
+    ParagraphTextFlowItem,
+    SpanTextFlowItem,
+    TextTextFlowItem,
+    VariableTextFlowItem,
 } from './types/FrameTypes';
 export type {
     FrameProperties,
@@ -156,6 +166,8 @@ export type {
     DocumentIssue,
     FontLoadingDocumentIssue,
     OverflowDocumentIssue,
+    UnconfiguredGridDataSourceDocumentIssue,
+    VariableMappingDocumentIssue,
 } from './types/DocumentTypes';
 
 export type {

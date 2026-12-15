@@ -20,4 +20,5 @@ export type MediaConnectorCapabilities = {
     filtering: boolean;
     metadata?: boolean;
     upload?: boolean;
+    analyzeSmartCrop?: boolean;
 };

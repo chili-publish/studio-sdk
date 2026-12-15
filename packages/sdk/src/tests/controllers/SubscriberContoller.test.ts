@@ -342,6 +342,7 @@ describe('SubscriberController', () => {
                 id: 'id',
                 script: 'script',
                 triggers: [{ triggers: ['1'], event: ActionEditorEvent.frameMoved }],
+                hasTypeErrors: false,
                 enabled: true,
             },
         ];
@@ -460,13 +461,23 @@ describe('SubscriberController', () => {
             headerValue: staticHeaderValue,
             connectorDefinition: {
                 id: 'connectorId',
+                version: '1.0.0',
                 name: 'connectorName',
-                type: ConnectorType.media,
                 supportedAuthentication: {
                     browser: [ConnectorSupportedAuth.StaticKey],
                     server: [ConnectorSupportedAuth.StaticKey],
                     integration: [ConnectorSupportedAuth.None],
                 },
+                options: {},
+                mappings: [],
+                type: ConnectorType.media,
+                script: '',
+                description: '',
+                default: false,
+                enabled: true,
+                allowedDomains: ['*'],
+                scriptSource: 'external',
+                ownerType: 'user',
             },
         };
 
@@ -538,11 +549,11 @@ describe('SubscriberController', () => {
 
     it('Should call BarcodeValidationChanged subscriber when triggered', async () => {
         await mockedSubscriberController.onBarcodeValidationChanged(
-            JSON.stringify([{ id: '1', validationResult: 'success' }]),
+            JSON.stringify([{ frameId: '1', type: 'success' }]),
         );
         expect(mockEditorApi.onBarcodeValidationChanged).toHaveBeenCalled();
         expect(mockEditorApi.onBarcodeValidationChanged).toHaveBeenCalledWith([
-            { id: '1', validationResult: BarcodeValidationResult.success },
+            { frameId: '1', type: BarcodeValidationResult.success },
         ]);
     });
 

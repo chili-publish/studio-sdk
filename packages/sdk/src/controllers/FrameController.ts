@@ -11,13 +11,13 @@ import {
     FitMode,
     FitModePosition,
     FontSizeRangeManagedConstraint,
+    Frame,
     FrameAnchorProperties,
     FrameAnchorType,
     FrameConfiguration,
     FrameConstraints,
     FrameConstraintsDeltaUpdate,
     FrameLayoutType,
-    FrameType,
     FrameTypeEnum,
     IdSetManagedConstraint,
     ImageFrameBrandkitMediaSource,
@@ -67,7 +67,7 @@ export class FrameController {
      */
     getAll = async () => {
         const res = await this.#editorAPI;
-        return res.getFrames().then((result) => getEditorResponseData<FrameType[]>(result));
+        return res.getFrames().then((result) => getEditorResponseData<Frame[]>(result));
     };
 
     /**
@@ -76,7 +76,7 @@ export class FrameController {
      */
     getSelected = async () => {
         const res = await this.#editorAPI;
-        return res.getSelectedFrames().then((result) => getEditorResponseData<FrameType[]>(result));
+        return res.getSelectedFrames().then((result) => getEditorResponseData<Frame[]>(result));
     };
 
     /**
@@ -86,7 +86,7 @@ export class FrameController {
      */
     getAllByPageId = async (id: Id) => {
         const res = await this.#editorAPI;
-        return res.getFramesByPageId(id).then((result) => getEditorResponseData<FrameType[]>(result));
+        return res.getFramesByPageId(id).then((result) => getEditorResponseData<Frame[]>(result));
     };
 
     /**
@@ -96,7 +96,7 @@ export class FrameController {
      */
     getByName = async (name: string) => {
         const res = await this.#editorAPI;
-        return res.getFrameByName(name).then((result) => getEditorResponseData<FrameType>(result));
+        return res.getFrameByName(name).then((result) => getEditorResponseData<Frame>(result));
     };
 
     /**
@@ -106,7 +106,7 @@ export class FrameController {
      */
     getById = async (id: Id) => {
         const res = await this.#editorAPI;
-        return res.getFrameById(id).then((result) => getEditorResponseData<FrameType>(result));
+        return res.getFrameById(id).then((result) => getEditorResponseData<Frame>(result));
     };
 
     /**
@@ -483,7 +483,7 @@ export class FrameController {
      */
     duplicateFrames = async (ids: Id[]) => {
         const res = await this.#editorAPI;
-        return res.duplicateFrames(ids).then((result) => getEditorResponseData<Id>(result));
+        return res.duplicateFrames(ids).then((result) => getEditorResponseData<null>(result));
     };
 
     /**

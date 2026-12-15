@@ -52,7 +52,7 @@ export class AnimationController {
         const res = await this.#editorAPI;
         return res
             .getAnimationsByLayoutId(id)
-            .then((result) => getEditorResponseData<FrameAnimationPropertiesType>(result));
+            .then((result) => getEditorResponseData<FrameAnimationPropertiesType[]>(result));
     };
 
     /**

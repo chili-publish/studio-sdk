@@ -52,6 +52,7 @@ export enum ConnectorType {
 export type ConnectorInstance = {
     id: Id;
     name: string;
-    iconUrl: string;
+    /** @deprecated Never sent by the engine. */
+    iconUrl?: string;
     source: ConnectorGrafxRegistration | ConnectorUrlRegistration | ConnectorLocalRegistration;
 };

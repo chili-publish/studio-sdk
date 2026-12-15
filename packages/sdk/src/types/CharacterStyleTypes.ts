@@ -15,6 +15,7 @@ export type CharacterStyle = {
 
     // the following properties are unit properties
 
+    /** @deprecated Never sent by the engine. */
     textIndent?: string;
     // end of unit properties
 

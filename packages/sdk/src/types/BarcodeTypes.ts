@@ -7,6 +7,7 @@ export enum BarcodeType {
     dataMatrix = 'dataMatrix',
     ean13 = 'ean13',
     ean8 = 'ean8',
+    isbn = 'isbn',
     qr = 'qr',
     upca = 'upca',
     upce = 'upce',
@@ -73,8 +74,12 @@ export type QuietZoneDeltaUpdate = {
 };
 
 export type BarcodeFrameValidationResult = {
-    id: string;
-    validationResult: BarcodeValidationResult;
+    frameId: string;
+    type: BarcodeValidationResult;
+    /** @deprecated Never sent; use `frameId`. */
+    id?: string;
+    /** @deprecated Never sent; use `type`. */
+    validationResult?: BarcodeValidationResult;
 };
 
 export enum BarcodeValidationResult {

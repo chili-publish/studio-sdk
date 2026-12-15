@@ -100,8 +100,11 @@ export interface SelectedTextStyle {
     color?: DisplayColor;
     strokeColor?: DisplayColor;
     backgroundColor?: DisplayColor;
+    /** @deprecated Never sent; use `color.isApplied`. */
     fillColorApplied?: boolean;
+    /** @deprecated Never sent; use `strokeColor.isApplied`. */
     strokeColorApplied?: boolean;
+    /** @deprecated Never sent; use `backgroundColor.isApplied`. */
     backgroundColorApplied?: boolean;
     strokeWidth?: number;
     underline?: boolean;

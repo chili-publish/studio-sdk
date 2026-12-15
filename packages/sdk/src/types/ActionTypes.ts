@@ -57,6 +57,11 @@ export interface DocumentAction {
     script: string;
 
     /**
+     * Whether the action script has any typing errors.
+     */
+    hasTypeErrors: boolean;
+
+    /**
      * Indicates whether the action is enabled or disabled
      */
     enabled: boolean;
@@ -74,6 +79,10 @@ export type ActionTrigger =
 
 export interface SelectedLayoutChangedTrigger {
     event: ActionEditorEvent.selectedLayoutChanged;
+    /**
+     * The ids this trigger is limited to, when the document stores any.
+     */
+    triggers?: Id[];
 }
 
 /**
@@ -112,10 +121,18 @@ export interface FrameMovedTrigger {
 
 export interface PageSizeChangedTrigger {
     event: ActionEditorEvent.pageSizeChanged;
+    /**
+     * The ids this trigger is limited to, when the document stores any.
+     */
+    triggers?: Id[];
 }
 
 export interface DocumentLoadedTrigger {
     event: ActionEditorEvent.documentLoaded;
+    /**
+     * The ids this trigger is limited to, when the document stores any.
+     */
+    triggers?: Id[];
 }
 
 export interface VariableValueChangedTrigger {

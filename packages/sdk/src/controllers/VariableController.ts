@@ -1010,7 +1010,7 @@ export class VariableController {
      * This method highlights the usages of a variable in
      * - pages
      * - frames
-     * - actionTrigger
+     * - actionTriggers
      * - variables
      * - outputDataSource
      * @param id the id of the variable
