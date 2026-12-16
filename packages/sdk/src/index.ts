@@ -166,6 +166,8 @@ export type {
     DocumentIssue,
     FontLoadingDocumentIssue,
     OverflowDocumentIssue,
+    UnconfiguredGridDataSourceDocumentIssue,
+    VariableMappingDocumentIssue,
 } from './types/DocumentTypes';
 
 export type {

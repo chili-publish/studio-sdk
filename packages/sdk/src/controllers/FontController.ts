@@ -36,7 +36,7 @@ export class FontController {
         const res = await this.#editorAPI;
         return res
             .addFontFamily(connectorId, JSON.stringify(fontFamily))
-            .then((result) => getEditorResponseData<null>(result));
+            .then((result) => getEditorResponseData<Id>(result));
     };
 
     /**
@@ -59,7 +59,7 @@ export class FontController {
         const res = await this.#editorAPI;
         return res
             .addFontStyle(connectorId, JSON.stringify(fontStyle))
-            .then((result) => getEditorResponseData<null>(result));
+            .then((result) => getEditorResponseData<Id>(result));
     };
 
     /**

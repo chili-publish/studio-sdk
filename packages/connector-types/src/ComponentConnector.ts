@@ -1,5 +1,5 @@
 import { MeasurementUnit } from './Common';
-import { QueryPage } from './Connector.Shared';
+import { Dictionary, QueryPage } from './Connector.Shared';
 
 /**
  * @experimental This is still experimental and might change in future releases.
@@ -17,7 +17,8 @@ export interface Component {
         height: number;
         unit: MeasurementUnit;
     };
-};
+    metaData?: Dictionary;
+}
 
 /**
  * @experimental This is still experimental and might change in future releases.

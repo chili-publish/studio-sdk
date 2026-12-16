@@ -24,9 +24,7 @@ export type FrameLayoutType = {
     width: PropertyState<number>;
     height: PropertyState<number>;
     rotationDegrees: PropertyState<number>;
-    /** @deprecated Never sent by the engine. */
     scaleX: PropertyState<number>;
-    /** @deprecated Never sent by the engine. */
     scaleY: PropertyState<number>;
     isVisible: PropertyState<boolean>;
     fitMode: PropertyState<FitMode>;
@@ -295,7 +293,7 @@ export type ComponentGridFrame = {
     type: FrameTypeEnum.componentGrid;
     blendMode: BlendMode;
     dataSourceVariableId?: Id | null;
-    src?: ComponentSource | null;
+    src?: ComponentFrameSource | null;
     variableMappings: GridVariableMapping;
 };
 
@@ -312,10 +310,10 @@ export type ConnectorComponentSource = {
 };
 
 /**
- * A component source as the `next` frame getters answer it: the source and the version of the component.
+ * A component source as the frame getters answer it: the source and the version of the component.
  */
 export type ComponentFrameSource = ComponentSource & {
-    version: string;
+    version?: string;
 };
 
 export type VariableMapping = {
@@ -391,6 +389,7 @@ export type DropShadowSettings = {
     angleDegrees: number;
     blurRadius: number;
     color: ColorUsage;
+    angleType?: 'local';
 };
 
 export interface ShadowSettingsDeltaUpdate {
