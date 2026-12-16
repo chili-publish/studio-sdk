@@ -24,7 +24,9 @@ export type FrameLayoutType = {
     width: PropertyState<number>;
     height: PropertyState<number>;
     rotationDegrees: PropertyState<number>;
+    /** @deprecated Never sent by the engine. */
     scaleX: PropertyState<number>;
+    /** @deprecated Never sent by the engine. */
     scaleY: PropertyState<number>;
     isVisible: PropertyState<boolean>;
     fitMode: PropertyState<FitMode>;
@@ -56,9 +58,44 @@ export type FrameType = {
 
 export type Frame = TextFrame | ImageFrame | ShapeFrame | BarcodeFrame | ComponentFrame | ComponentGridFrame;
 
+/**
+ * A point relative to the image (`0` to `1` on both axes).
+ */
+export type SmartCropPoint = {
+    x: number;
+    y: number;
+};
+
+/**
+ * A rectangle relative to the image (`0` to `1` on both axes).
+ */
+export type SmartCropArea = {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+};
+
+export type SmartCropSubjectType = {
+    subjectTypeId: string;
+    name?: string;
+    manualCropMetadata?: SmartCropData;
+};
+
+/**
+ * The smart crop analysis of an image frame's asset.
+ */
+export type SmartCropData = {
+    pointOfInterest: SmartCropPoint;
+    subjectArea: SmartCropArea;
+    subjectTypes?: SmartCropSubjectType[];
+};
+
 export type ImageFrameVariableSource = {
     type: ImageSourceTypeEnum.variable;
     id: Id;
+    /** Sent by the engine when the asset has smart crop data. */
+    smartCropData?: SmartCropData;
 };
 
 /**
@@ -68,17 +105,23 @@ export type ImageFrameVariableSource = {
 export type ImageFrameUrlSource = {
     type: ImageSourceTypeEnum.url;
     url: string;
+    /** Sent by the engine when the asset has smart crop data. */
+    smartCropData?: SmartCropData;
 };
 
 export type ImageFrameConnectorSource = {
     type: ImageSourceTypeEnum.connector;
     assetId: Id;
     id: Id;
+    /** Sent by the engine when the asset has smart crop data. */
+    smartCropData?: SmartCropData;
 };
 
 export type ImageFrameBrandkitMediaSource = {
     type: ImageSourceTypeEnum.brandKitMedia;
     name: string;
+    /** Sent by the engine when the asset has smart crop data. */
+    smartCropData?: SmartCropData;
 };
 
 export type ImageFrameSource =
@@ -132,6 +175,39 @@ export type ShapeFrame = {
     dropShadowSettings?: DropShadowSettings;
     gradient?: GradientUsage;
 };
+
+/**
+ * Starts a paragraph. `style` holds the paragraph's local formatting in the document format.
+ */
+export type ParagraphTextFlowItem = {
+    type: 'paragraph';
+    paragraphStyleId?: Id;
+    style?: Record<string, unknown>;
+};
+
+/**
+ * Starts a span. `style` holds the span's local formatting in the document format.
+ */
+export type SpanTextFlowItem = {
+    type: 'span';
+    characterStyleId?: Id;
+    style?: Record<string, unknown>;
+};
+
+export type TextTextFlowItem = {
+    type: 'text';
+    text: string;
+};
+
+export type VariableTextFlowItem = {
+    type: 'variable';
+    id: Id;
+};
+
+/**
+ * One item of the `textContent` of a `Next.TextFrame`, in document order.
+ */
+export type TextFlowItem = ParagraphTextFlowItem | SpanTextFlowItem | TextTextFlowItem | VariableTextFlowItem;
 
 export type TextFrame = {
     id: Id;
@@ -233,6 +309,13 @@ export type ConnectorComponentSource = {
     type: ComponentSourceTypeEnum.connector;
     id: Id;
     assetId: Id | null;
+};
+
+/**
+ * A component source as the `next` frame getters answer it: the source and the version of the component.
+ */
+export type ComponentFrameSource = ComponentSource & {
+    version: string;
 };
 
 export type VariableMapping = {
@@ -366,6 +449,8 @@ export enum BarcodeSourceTypeEnum {
 export enum TextDirection {
     leftToRight = 'leftToRight',
     rightToLeft = 'rightToLeft',
+    auto = 'auto',
+    /** @deprecated Never sent by the engine; use `auto`. */
     weak = 'weak',
 }
 
@@ -384,6 +469,8 @@ export enum VerticalAlign {
 
 export enum BlendMode {
     normal = 'normal',
+    /** Only sent for frames of older stored documents. */
+    srcOver = 'srcOver',
     screen = 'screen',
     overlay = 'overlay',
     darken = 'darken',
