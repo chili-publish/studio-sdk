@@ -72,4 +72,22 @@ export class CanvasController {
         const res = await this.#editorAPI;
         return res.setViewMode(viewMode).then((result) => getEditorResponseData<null>(result));
     };
+
+    /**
+     * This method shows or hides the marks of invisible characters in the text that is being edited: spaces, tabs,
+     * hard returns, soft returns and soft hyphens. They are hidden by default.
+     *
+     * The marks are only drawn on the canvas, over the text. They don't change the document or its layout, and no
+     * output has them. The setting stays when another document is loaded.
+     *
+     * Needs an engine version that has this method. With an older engine, the call rejects with a `TypeError`.
+     * @param enabled whether the marks are shown
+     * @returns
+     */
+    setShowInvisibleCharacters = async (enabled: boolean) => {
+        const res = await this.#editorAPI;
+        return res
+            .setShowInvisibleCharacters(JSON.stringify(enabled))
+            .then((result) => getEditorResponseData<null>(result));
+    };
 }

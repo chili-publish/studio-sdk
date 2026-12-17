@@ -10,6 +10,7 @@ const mockEditorApi: EditorAPI = {
     getZoomPercentage: async () => getEditorResponseData(castToEditorResponse(null)),
     setZoomPercentage: async () => getEditorResponseData(castToEditorResponse(null)),
     setViewMode: async () => getEditorResponseData(castToEditorResponse(null)),
+    setShowInvisibleCharacters: async () => getEditorResponseData(castToEditorResponse(null)),
 };
 beforeEach(() => {
     mockedCanvasController = new CanvasController(mockEditorApi);
@@ -17,6 +18,7 @@ beforeEach(() => {
     jest.spyOn(mockEditorApi, 'getZoomPercentage');
     jest.spyOn(mockEditorApi, 'setZoomPercentage');
     jest.spyOn(mockEditorApi, 'setViewMode');
+    jest.spyOn(mockEditorApi, 'setShowInvisibleCharacters');
 });
 
 afterAll(() => {
@@ -54,5 +56,14 @@ describe('CanvasController', () => {
         await mockedCanvasController.setViewMode(ViewMode.normal);
         expect(mockEditorApi.setViewMode).toHaveBeenCalledTimes(1);
         expect(mockEditorApi.setViewMode).toHaveBeenCalledWith(ViewMode.normal);
+    });
+
+    it('should call setShowInvisibleCharacters function of EditorAPI with the value as JSON', async () => {
+        await mockedCanvasController.setShowInvisibleCharacters(true);
+        expect(mockEditorApi.setShowInvisibleCharacters).toHaveBeenCalledTimes(1);
+        expect(mockEditorApi.setShowInvisibleCharacters).toHaveBeenLastCalledWith('true');
+
+        await mockedCanvasController.setShowInvisibleCharacters(false);
+        expect(mockEditorApi.setShowInvisibleCharacters).toHaveBeenLastCalledWith('false');
     });
 });
