@@ -9,6 +9,7 @@ import { FrameController } from './controllers/FrameController';
 import { BrandKitController } from './controllers/BrandKitController';
 import { ActionController } from './controllers/ActionController';
 import { AnimationController } from './controllers/AnimationController';
+import { ParagraphStyleController } from './controllers/ParagraphStyleController';
 
 /**
  * The next initiator is a split off on SDK level to tag next features.
@@ -37,6 +38,7 @@ export class NextInitiator {
     brandKit: BrandKitController;
     action: ActionController;
     animation: AnimationController;
+    paragraphStyle: ParagraphStyleController;
 
     /**
      * The next initiator is a split off on SDK level to tag next features
@@ -57,5 +59,6 @@ export class NextInitiator {
         this.brandKit = new BrandKitController(this.editorAPI);
         this.action = new ActionController(this.editorAPI);
         this.animation = new AnimationController(this.editorAPI);
+        this.paragraphStyle = new ParagraphStyleController(this.editorAPI);
     }
 }

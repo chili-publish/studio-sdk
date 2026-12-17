@@ -449,7 +449,6 @@ export enum TextDirection {
     leftToRight = 'leftToRight',
     rightToLeft = 'rightToLeft',
     auto = 'auto',
-    /** @deprecated Never sent by the engine; use `auto`. */
     weak = 'weak',
 }
 

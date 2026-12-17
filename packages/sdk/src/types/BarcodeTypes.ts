@@ -7,7 +7,6 @@ export enum BarcodeType {
     dataMatrix = 'dataMatrix',
     ean13 = 'ean13',
     ean8 = 'ean8',
-    isbn = 'isbn',
     qr = 'qr',
     upca = 'upca',
     upce = 'upce',
