@@ -691,3 +691,31 @@ export type FrameSubjectArea = {
     /** The area's height, as a fraction of the frame's height. Greater than 0. */
     height: number;
 };
+
+/**
+ * The manual crop of an image frame, described as the part of the image the frame shows.
+ *
+ * `x`, `y`, `width` and `height` are fractions of the image's own width and height, measured as if the image were
+ * not rotated: (0, 0) is the image's top-left corner and (1, 1) its bottom-right corner, whatever the image's size
+ * in pixels. `{ x: 0.5, y: 0, width: 0.5, height: 0.5, rotationDegrees: 0 }` shows the top-right quarter of the
+ * image. Values below 0 or above 1 are allowed: the frame then shows past the image's edges.
+ *
+ * `rotationDegrees` is the image's rotation in the frame, in degrees, clockwise, around the center of that area
+ * (the frame's center). It is the value crop mode shows on canvas: an image rotated 10° on canvas reads back as 10.
+ *
+ * The area always fills the frame, so it has the frame's aspect ratio: `FrameController.setImageFrameManualCrop`
+ * shrinks an area of another aspect ratio around its center to match. A crop read with
+ * `FrameController.getImageFrameManualCrop` can be written back unchanged.
+ */
+export type ImageFrameManualCrop = {
+    /** The area's left edge, as a fraction of the image's width, from the image's left edge (unrotated). */
+    x: number;
+    /** The area's top edge, as a fraction of the image's height, from the image's top edge (unrotated). */
+    y: number;
+    /** The area's width, as a fraction of the image's width. Greater than 0. */
+    width: number;
+    /** The area's height, as a fraction of the image's height. Greater than 0. */
+    height: number;
+    /** The image's rotation in the frame, in degrees, clockwise, around the area's center. */
+    rotationDegrees: number;
+};

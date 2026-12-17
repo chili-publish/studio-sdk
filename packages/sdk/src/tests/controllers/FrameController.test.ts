@@ -15,6 +15,7 @@ import {
     FrameAnchorType,
     FrameSubjectArea,
     FrameTypeEnum,
+    ImageFrameManualCrop,
     ImageSourceTypeEnum,
     LATEST_SMART_CROP_VERSION,
     PageAnchorTarget,
@@ -121,6 +122,9 @@ const mockedEditorApi: EditorAPI = {
         getEditorResponseData(castToEditorResponse({ left: 0, top: 0, width: 0.5, height: 1 })),
     setImageFrameSubjectArea: async () => getEditorResponseData(castToEditorResponse(null)),
     clearImageFrameSubjectArea: async () => getEditorResponseData(castToEditorResponse(null)),
+    getImageFrameManualCrop: async () =>
+        getEditorResponseData(castToEditorResponse({ x: 0.25, y: 0, width: 0.5, height: 0.5, rotationDegrees: 10 })),
+    setImageFrameManualCrop: async () => getEditorResponseData(castToEditorResponse(null)),
 };
 
 beforeEach(() => {
@@ -208,6 +212,8 @@ beforeEach(() => {
     jest.spyOn(mockedEditorApi, 'getImageFrameSubjectArea');
     jest.spyOn(mockedEditorApi, 'setImageFrameSubjectArea');
     jest.spyOn(mockedEditorApi, 'clearImageFrameSubjectArea');
+    jest.spyOn(mockedEditorApi, 'getImageFrameManualCrop');
+    jest.spyOn(mockedEditorApi, 'setImageFrameManualCrop');
 
     id = mockSelectFrame.id;
 });
@@ -743,6 +749,18 @@ describe('FrameController', () => {
         await mockedFrameController.clearImageFrameSubjectArea(id);
         expect(mockedEditorApi.clearImageFrameSubjectArea).toHaveBeenCalledTimes(1);
         expect(mockedEditorApi.clearImageFrameSubjectArea).toHaveBeenCalledWith(id);
+    });
+    it('Should be possible to get the image frame manual crop', async () => {
+        const response = await mockedFrameController.getImageFrameManualCrop(id);
+        expect(mockedEditorApi.getImageFrameManualCrop).toHaveBeenCalledTimes(1);
+        expect(mockedEditorApi.getImageFrameManualCrop).toHaveBeenCalledWith(id);
+        expect(response.parsedData).toStrictEqual({ x: 0.25, y: 0, width: 0.5, height: 0.5, rotationDegrees: 10 });
+    });
+    it('Should be possible to set the image frame manual crop', async () => {
+        const crop: ImageFrameManualCrop = { x: -0.1, y: 0.2, width: 1.2, height: 0.6, rotationDegrees: -15 };
+        await mockedFrameController.setImageFrameManualCrop(id, crop);
+        expect(mockedEditorApi.setImageFrameManualCrop).toHaveBeenCalledTimes(1);
+        expect(mockedEditorApi.setImageFrameManualCrop).toHaveBeenCalledWith(id, JSON.stringify(crop));
     });
     it('Should keep LATEST_SMART_CROP_VERSION in sync with SmartCropVersion enum', async () => {
         const latest = Object.values(SmartCropVersion).reduce((a, b) =>
