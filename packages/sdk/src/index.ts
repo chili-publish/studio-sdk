@@ -29,7 +29,11 @@ export {
     ComponentFitEnum,
     SmartCropVersion,
     SmartCropAxisBias,
+    TextFlowItemType,
+    AngleType,
 } from './types/FrameTypes';
+export { ClipboardContentType } from './types/ClipboardTypes';
+export type { ClipboardFrame, FramesClipboardContent } from './types/ClipboardTypes';
 export { ConstraintMode, LayoutIntent, LayoutType, PositionEnum, MeasurementUnit } from './types/LayoutTypes';
 export type { LayoutAspect, ResizableLayoutProperties, ResizableLayoutPropertiesUpdate } from './types/LayoutTypes';
 

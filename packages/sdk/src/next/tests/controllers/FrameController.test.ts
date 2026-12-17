@@ -1,7 +1,15 @@
 import { EditorAPI } from '../../../types/CommonTypes';
-import { FrameAnchorType, FrameTypeEnum, TextDirection, TextFlowItem } from '../../../types/FrameTypes';
+import {
+    AngleType,
+    FrameAnchorType,
+    FrameTypeEnum,
+    TextDirection,
+    TextFlowItem,
+    TextFlowItemType,
+} from '../../../types/FrameTypes';
 import { castToEditorResponse, getEditorResponseData } from '../../../utils/EditorResponseData';
 import { FrameController } from '../../controllers/FrameController';
+import { BarcodeType } from '../../types/BarcodeTypes';
 import { FrameConfiguration } from '../../types/FrameTypes';
 
 let mockedFrameController: FrameController;
@@ -9,10 +17,10 @@ let mockedFrameController: FrameController;
 const mockShapeFrame = { id: 'frame-1', name: 'Shape', type: 'shape', shapeProperties: { enableFill: true } };
 
 const mockTextContent: TextFlowItem[] = [
-    { type: 'paragraph', paragraphStyleId: 'paragraph-style-1' },
-    { type: 'span' },
-    { type: 'text', text: 'Hello ' },
-    { type: 'variable', id: 'variable-1' },
+    { type: TextFlowItemType.paragraph, paragraphStyleId: 'paragraph-style-1' },
+    { type: TextFlowItemType.span },
+    { type: TextFlowItemType.text, text: 'Hello ' },
+    { type: TextFlowItemType.variable, id: 'variable-1' },
 ];
 const mockTextFrame = {
     id: 'frame-2',
@@ -131,7 +139,60 @@ describe('Next.FrameController', () => {
             throw new Error('Expected a text frame');
         }
         expect(frame.textDirection).toBe(TextDirection.auto);
-        expect(frame.textContent.flatMap((item) => (item.type === 'text' ? [item.text] : []))).toEqual(['Hello ']);
+        expect(frame.textContent.flatMap((item) => (item.type === TextFlowItemType.text ? [item.text] : []))).toEqual([
+            'Hello ',
+        ]);
+    });
+
+    it('Should type the angle type of a drop shadow as always present', async () => {
+        jest.spyOn(mockEditorApi, 'getFrameById').mockResolvedValueOnce(
+            getEditorResponseData(
+                castToEditorResponse({ ...mockShapeFrame, dropShadowSettings: { angleType: 'local' } }),
+            ),
+        );
+        const frame = (await mockedFrameController.getById('frame-1')).parsedData;
+
+        if (frame?.type !== FrameTypeEnum.shape || !frame.dropShadowSettings) {
+            throw new Error('Expected a shape frame with a drop shadow');
+        }
+        const angleType: AngleType = frame.dropShadowSettings.angleType;
+        expect(angleType).toBe(AngleType.local);
+    });
+
+    it('Should type the asset id and version of a component frame source as always present', async () => {
+        jest.spyOn(mockEditorApi, 'getFrameById').mockResolvedValueOnce(
+            getEditorResponseData(
+                castToEditorResponse({
+                    id: 'frame-4',
+                    name: 'Component',
+                    type: 'component',
+                    src: { type: 'connector', id: 'connector-1', assetId: 'asset-1', version: '' },
+                }),
+            ),
+        );
+        const frame = (await mockedFrameController.getById('frame-4')).parsedData;
+
+        if (frame?.type !== FrameTypeEnum.component) {
+            throw new Error('Expected a component frame');
+        }
+        const assetId: string = frame.src.assetId;
+        const version: string = frame.src.version;
+        expect(assetId).toBe('asset-1');
+        expect(version).toBe('');
+    });
+
+    it('Should type the barcode type of an ISBN barcode frame', async () => {
+        jest.spyOn(mockEditorApi, 'getFrameById').mockResolvedValueOnce(
+            getEditorResponseData(
+                castToEditorResponse({ id: 'frame-3', name: 'Barcode', type: 'barcode', barcodeType: 'isbn' }),
+            ),
+        );
+        const frame = (await mockedFrameController.getById('frame-3')).parsedData;
+
+        if (frame?.type !== FrameTypeEnum.barcode) {
+            throw new Error('Expected a barcode frame');
+        }
+        expect(frame.barcodeType).toBe(BarcodeType.isbn);
     });
 
     it('Should be possible to get the frame configuration with its allowed values as lists', async () => {

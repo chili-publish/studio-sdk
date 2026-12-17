@@ -174,11 +174,18 @@ export type ShapeFrame = {
     gradient?: GradientUsage;
 };
 
+export enum TextFlowItemType {
+    paragraph = 'paragraph',
+    span = 'span',
+    text = 'text',
+    variable = 'variable',
+}
+
 /**
  * Starts a paragraph. `style` holds the paragraph's local formatting in the document format.
  */
 export type ParagraphTextFlowItem = {
-    type: 'paragraph';
+    type: TextFlowItemType.paragraph;
     paragraphStyleId?: Id;
     style?: Record<string, unknown>;
 };
@@ -187,18 +194,18 @@ export type ParagraphTextFlowItem = {
  * Starts a span. `style` holds the span's local formatting in the document format.
  */
 export type SpanTextFlowItem = {
-    type: 'span';
+    type: TextFlowItemType.span;
     characterStyleId?: Id;
     style?: Record<string, unknown>;
 };
 
 export type TextTextFlowItem = {
-    type: 'text';
+    type: TextFlowItemType.text;
     text: string;
 };
 
 export type VariableTextFlowItem = {
-    type: 'variable';
+    type: TextFlowItemType.variable;
     id: Id;
 };
 
@@ -276,7 +283,7 @@ export type ComponentFrame = {
     opacity: number;
     type: FrameTypeEnum.component;
     blendMode: BlendMode;
-    src: ComponentSource;
+    src: ComponentFrameSource;
     variableMappings: VariableMapping[];
 
     /**
@@ -389,8 +396,12 @@ export type DropShadowSettings = {
     angleDegrees: number;
     blurRadius: number;
     color: ColorUsage;
-    angleType?: 'local';
+    angleType?: AngleType;
 };
+
+export enum AngleType {
+    local = 'local',
+}
 
 export interface ShadowSettingsDeltaUpdate {
     distance?: {
@@ -449,6 +460,7 @@ export enum TextDirection {
     leftToRight = 'leftToRight',
     rightToLeft = 'rightToLeft',
     auto = 'auto',
+    /** @deprecated Never sent by the engine; use `auto`. */
     weak = 'weak',
 }
 
