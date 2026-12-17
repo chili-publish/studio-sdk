@@ -653,13 +653,15 @@ export class FrameController {
      *   `setImageFrameSmartCropSettings` and `setSmartCropSubjectId` keep the subject area.
      *
      * Layouts: the subject area is part of the frame's fit, which is set per layout. On a child layout, this call
-     * makes the fit that layout's own: later fit changes on the parent layout no longer reach it, until
-     * `resetImageFrameFitMode`.
+     * makes the fit that layout's own, also when it sets the subject area the layout already inherits: later fit
+     * changes on the parent layout no longer reach it, until `resetImageFrameFitMode`.
      *
      * Restrictions: like the other SDK setters, this method does not check end-user restrictions. End users can't
      * change the subject area on canvas, so a caller acting for an end user should not change it either.
      *
-     * Undo: one undo step. Setting the subject area the frame already has changes nothing and adds no undo step.
+     * Undo: one undo step. Setting the subject area the frame already has changes nothing and adds no undo step,
+     * except on a child layout that still inherits its fit: there the call makes the fit the layout's own (see
+     * Layouts), which is one undo step.
      *
      * Errors: 403110 when no document is loaded, 604007 / 604005 / 403915 / 403916 (see Validation), 201001 when
      * no frame has this id, 402058 when the frame is not an image frame.
@@ -682,14 +684,17 @@ export class FrameController {
      * subject area, like a frame where none was ever set, and smart crop uses the whole frame. The fit mode does
      * not change.
      *
-     * Layouts: on a child layout, this call makes the fit that layout's own (without a subject area): later fit
-     * changes on the parent layout no longer reach it, until `resetImageFrameFitMode`.
+     * Layouts: on a child layout, this call makes the fit that layout's own (without a subject area), also when
+     * there was no subject area to remove: later fit changes on the parent layout no longer reach it, until
+     * `resetImageFrameFitMode`.
      *
      * Restrictions: like the other SDK setters, this method does not check end-user restrictions. End users can't
      * change the subject area on canvas, so a caller acting for an end user should not change it either.
      *
-     * Undo: one undo step. On a frame without a subject area it changes nothing and adds no undo step. Clearing
-     * while subject mode runs on this frame ends subject mode without saving the drawn area.
+     * Undo: one undo step. On a frame without a subject area it changes nothing and adds no undo step, except on a
+     * child layout that still inherits its fit: there the call makes the fit the layout's own (see Layouts), which
+     * is one undo step. Clearing while subject mode runs on this frame ends subject mode without saving the drawn
+     * area.
      *
      * Errors: 403110 when no document is loaded, 201001 when no frame has this id, 402058 when the frame is not an
      * image frame.
