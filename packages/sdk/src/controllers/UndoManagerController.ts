@@ -1,6 +1,7 @@
 import SDK from '..';
 import { EditorAPI } from '../types/CommonTypes';
 import { getEditorResponseData } from '../utils/EditorResponseData';
+import { UndoSessionController } from './UndoSessionController';
 
 /**
  * The UndoManagerController is responsible for all communication regarding the Undo-Manager.
@@ -15,16 +16,24 @@ export class UndoManagerController {
     #sdk: SDK;
 
     /**
+     * Undo sessions: an agent undoes its own steps while it works, the user gets one undo step afterwards.
+     */
+    session: UndoSessionController;
+
+    /**
      * @ignore
      */
     constructor(children: EditorAPI, sdk: SDK) {
         this.#editorAPI = children;
         this.#sdk = sdk;
         this.#advanced = new AdvancedUndoManagerController(children);
+        this.session = new UndoSessionController(children);
     }
 
     /**
      * This method undoes the last operation
+     *
+     * It fails with error 403919 while an undo session is open (see `session`).
      * @returns
      */
     undo = async () => {
@@ -34,6 +43,8 @@ export class UndoManagerController {
 
     /**
      * This method redoes the last operation
+     *
+     * It fails with error 403919 while an undo session is open (see `session`).
      * @returns
      */
     redo = async () => {
@@ -93,6 +104,8 @@ export class UndoManagerController {
 
     /**
      * This method clears the undo stack
+     *
+     * It fails with error 403919 while an undo session is open (see `session`).
      * @returns
      */
     clear = async () => {
