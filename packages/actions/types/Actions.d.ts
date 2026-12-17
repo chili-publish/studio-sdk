@@ -338,15 +338,15 @@ declare module 'grafx-studio-actions' {
         }
 
         /**
-         * The number thousands or decimal separator symbol.
+         * The number thousands or decimal separator: any text, of one character or more.
          *
-         * Possible values are:
+         * The usual values are:
          * - None = ''
          * - Space = ' '
          * - Dot = '.'
          * - Comma = ','
          */
-        export type NumberSeparator = '' | '.' | ',' | ' ';
+        export type NumberSeparator = string;
 
         /**
          * The language used to display the date.

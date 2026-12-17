@@ -611,6 +611,31 @@ describe('VariableController', () => {
         );
     });
 
+    it('updates the separators with any text', async () => {
+        await mockedVariableController.number.setDecimalSeparator('1', '€');
+        await mockedVariableController.number.setThousandsSeparator('1', ' . ');
+        expect(mockEditorApi.updateNumberVariableProperties).toHaveBeenCalledTimes(2);
+        expect(mockEditorApi.updateNumberVariableProperties).toHaveBeenNthCalledWith(
+            1,
+            '1',
+            JSON.stringify({ decimalSeparator: { value: '€' } }),
+        );
+        expect(mockEditorApi.updateNumberVariableProperties).toHaveBeenNthCalledWith(
+            2,
+            '1',
+            JSON.stringify({ thousandsSeparator: { value: ' . ' } }),
+        );
+    });
+
+    it.each(['2', null])('updates the decimal separator character style (%s)', async (characterStyleId) => {
+        await mockedVariableController.number.setDecimalSeparatorCharacterStyle('1', characterStyleId);
+        expect(mockEditorApi.updateNumberVariableProperties).toHaveBeenCalledTimes(1);
+        expect(mockEditorApi.updateNumberVariableProperties).toHaveBeenCalledWith(
+            '1',
+            JSON.stringify({ decimalSeparatorCharacterStyleId: { value: characterStyleId } }),
+        );
+    });
+
     it('updates the decimal places', async () => {
         await mockedVariableController.number.setNumberOfDecimals('1', 2);
         expect(mockEditorApi.updateNumberVariableProperties).toHaveBeenCalledTimes(1);
