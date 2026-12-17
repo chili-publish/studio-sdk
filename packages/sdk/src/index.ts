@@ -67,6 +67,7 @@ export type {
     TextFrameConstraints,
     SmartCropSettings,
     SmartCropSettingsV2,
+    FrameSubjectArea,
     ComponentFrame,
     ComponentGridFrame,
     ImageFrameBrandkitMediaSource,
