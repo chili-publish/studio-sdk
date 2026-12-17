@@ -378,8 +378,7 @@ declare module 'grafx-studio-actions' {
 
         export interface BaseVariable extends HasName {
             /**
-             * @deprecated the properly will no longer be used
-             * Whether the variable is visible
+             * @deprecated Always returns `false`, whether the variable is visible or not.
              */
             readonly isVisible: boolean;
             /**
