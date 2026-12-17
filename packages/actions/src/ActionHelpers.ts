@@ -344,7 +344,7 @@ function setVariableSuffix(variableName: string | Variable, suffix: string | nul
  *
  * @param {string | Variable} variableName - The name of the number variable or a variable object.
  *
- * @param separator The decimal separator (`''`, `'.'`, `','`, `' '`).
+ * @param separator The decimal separator: any text, for example `''` (none), `'.'`, `','`, `' '` or `'€'`.
  */
 function setNumberVariableDecimalSeparator(variableName: string | Variable, separator: NumberSeparator) {
     const numberVar = getNumberVariable(variableName);
@@ -370,7 +370,7 @@ function setNumberVariableDecimalPlaces(variableName: string | Variable, decimal
  *
  * @param {string | Variable} variableName - The name of the number variable or a variable object.
  *
- * @param separator The thousands separator (`''`, `'.'`, `','`, `' '`).
+ * @param separator The thousands separator: any text, for example `''` (none), `'.'`, `','` or `' '`.
  */
 function setNumberVariableThousandsSeparator(variableName: string | Variable, separator: NumberSeparator) {
     const numberVar = getNumberVariable(variableName);

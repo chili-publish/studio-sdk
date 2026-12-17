@@ -86,23 +86,44 @@ class NumberVariable {
 
     /**
      * @experimental Sets the thousands separator for a number variable
+     *
+     * Any text is a separator, of one character or more. The usual ones are `''` (none), `'.'`, `','` and `' '`.
+     *
      * @param id the id of the variable to update
      * @param thousandsSeparator the thousands separator to use
      * @returns
      */
-    setThousandsSeparator = async (id: string, thousandsSeparator: '' | '.' | ',' | ' ') => {
+    setThousandsSeparator = async (id: string, thousandsSeparator: string) => {
         const update = { thousandsSeparator: { value: thousandsSeparator } };
         return this.applyPropertiesUpdate(id, update);
     };
 
     /**
      * @experimental Sets the decimal separator for a number variable
+     *
+     * Any text is a separator, of one character or more: `'€'` shows 12.5 as `12€50`. The usual ones are `''`
+     * (none), `'.'`, `','` and `' '`.
+     *
      * @param id the id of the variable to update
      * @param decimalSeparator the decimal separator to use
      * @returns
      */
-    setDecimalSeparator = async (id: string, decimalSeparator: '' | '.' | ',' | ' ') => {
+    setDecimalSeparator = async (id: string, decimalSeparator: string) => {
         const update = { decimalSeparator: { value: decimalSeparator } };
+        return this.applyPropertiesUpdate(id, update);
+    };
+
+    /**
+     * @experimental Sets or clears the character style of the decimal separator of a number variable
+     *
+     * The style applies to the separator only. The decimals have their own, see `setDecimalCharacterStyle`.
+     *
+     * @param id the id of the variable to update
+     * @param characterStyleId the id of the character style to use for the decimal separator, `null` to clear it
+     * @returns
+     */
+    setDecimalSeparatorCharacterStyle = async (id: string, characterStyleId: string | null) => {
+        const update = { decimalSeparatorCharacterStyleId: { value: characterStyleId } };
         return this.applyPropertiesUpdate(id, update);
     };
 
