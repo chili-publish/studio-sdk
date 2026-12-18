@@ -33,7 +33,7 @@ import {
     ConnectorSupportedAuth,
 } from '../../types/ConnectorTypes';
 import type { Page, PageSize } from '../../types/PageTypes';
-import type { Layer } from '../../types/LayerTypes';
+import { Layer, LayerOutputMode } from '../../types/LayerTypes';
 import { CornerRadiusUpdateModel } from '../../types/ShapeTypes';
 import { ConfigHelper } from '../../utils/ConfigHelper';
 import { castToEditorResponse, getEditorResponseData } from '../../utils/EditorResponseData';
@@ -640,8 +640,20 @@ describe('SubscriberController', () => {
 
     it('Should call onLayersChanged subscriber with parsed layers when triggered', async () => {
         const layers: Layer[] = [
-            { id: 'layer-1', name: 'Layer 1', frameIds: ['frame-1'], isLocked: false },
-            { id: 'layer-2', name: 'Layer 2', frameIds: [], isLocked: true },
+            {
+                id: 'layer-1',
+                name: 'Layer 1',
+                frameIds: ['frame-1'],
+                isLocked: false,
+                outputProperties: { outputMode: LayerOutputMode.sameAsVisibility },
+            },
+            {
+                id: 'layer-2',
+                name: 'Layer 2',
+                frameIds: [],
+                isLocked: true,
+                outputProperties: { outputMode: LayerOutputMode.alwaysIncluded },
+            },
         ];
         const callback = jest.fn();
         mockedConfig.events.onLayersChanged.registerCallback(callback);

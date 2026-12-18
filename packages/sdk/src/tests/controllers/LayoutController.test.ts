@@ -28,7 +28,6 @@ const layoutWithLayerProperties = {
                 isOverride: false,
                 isReadOnly: false,
             },
-            outputProperties: { outputMode: 'alwaysIncluded' },
         },
         {
             layerId: 'f3a9',
@@ -43,7 +42,6 @@ const layoutWithLayerProperties = {
                 isOverride: true,
                 isReadOnly: false,
             },
-            outputProperties: { outputMode: 'notIncluded' },
         },
     ],
 };

@@ -8,8 +8,20 @@ import { castToEditorResponse, getEditorResponseData } from '../../utils/EditorR
 let mockedLayerController: LayerController;
 
 const layers: Layer[] = [
-    { id: 'layer-1', name: 'Layer 1', frameIds: ['frame-1', 'frame-2'], isLocked: false },
-    { id: 'layer-2', name: 'Layer 2', frameIds: [], isLocked: true },
+    {
+        id: 'layer-1',
+        name: 'Layer 1',
+        frameIds: ['frame-1', 'frame-2'],
+        isLocked: false,
+        outputProperties: { outputMode: LayerOutputMode.sameAsVisibility },
+    },
+    {
+        id: 'layer-2',
+        name: 'Layer 2',
+        frameIds: [],
+        isLocked: true,
+        outputProperties: { outputMode: LayerOutputMode.notIncluded },
+    },
 ];
 
 const layerProperties: LayerProperties[] = [
@@ -20,7 +32,6 @@ const layerProperties: LayerProperties[] = [
             isOverride: false,
             isReadOnly: false,
         },
-        outputProperties: { outputMode: LayerOutputMode.sameAsVisibility },
     },
     {
         layerId: 'layer-2',
@@ -41,7 +52,6 @@ const layerProperties: LayerProperties[] = [
             isOverride: true,
             isReadOnly: false,
         },
-        outputProperties: { outputMode: LayerOutputMode.notIncluded },
     },
 ];
 
@@ -60,6 +70,7 @@ const mockedEditorApi: EditorAPI = {
     setLayerZIndex: async () => getEditorResponseData(castToEditorResponse(null)),
     selectLayers: async () => getEditorResponseData(castToEditorResponse(null)),
     setLayerProperties: async () => getEditorResponseData(castToEditorResponse(null)),
+    setLayerOutputProperties: async () => getEditorResponseData(castToEditorResponse(null)),
     resetLayerProperties: async () => getEditorResponseData(castToEditorResponse(null)),
 };
 
@@ -80,6 +91,7 @@ beforeEach(() => {
     jest.spyOn(mockedEditorApi, 'setLayerZIndex');
     jest.spyOn(mockedEditorApi, 'selectLayers');
     jest.spyOn(mockedEditorApi, 'setLayerProperties');
+    jest.spyOn(mockedEditorApi, 'setLayerOutputProperties');
     jest.spyOn(mockedEditorApi, 'resetLayerProperties');
 });
 
@@ -193,14 +205,20 @@ describe('LayerController', () => {
     });
 
     it('Should call the setProperties method without a layout id', async () => {
-        const update: LayerPropertiesUpdate = { outputMode: LayerOutputMode.notIncluded };
+        const update: LayerPropertiesUpdate = { visibilityMode: VisibilityMode.hidden };
         await mockedLayerController.setProperties('layer-1', update);
         expect(mockedEditorApi.setLayerProperties).toHaveBeenCalledTimes(1);
         expect(mockedEditorApi.setLayerProperties).toHaveBeenCalledWith(
             'layer-1',
-            JSON.stringify({ outputMode: LayerOutputMode.notIncluded }),
+            JSON.stringify({ visibilityMode: VisibilityMode.hidden }),
             undefined,
         );
+    });
+
+    it('Should call the setOutputProperties method with the layer id and the output mode', async () => {
+        await mockedLayerController.setOutputProperties('layer-1', LayerOutputMode.notIncluded);
+        expect(mockedEditorApi.setLayerOutputProperties).toHaveBeenCalledTimes(1);
+        expect(mockedEditorApi.setLayerOutputProperties).toHaveBeenCalledWith('layer-1', 'notIncluded');
     });
 
     it('Should call the resetProperties method with the layer id and the layout id', async () => {
