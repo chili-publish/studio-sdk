@@ -132,6 +132,7 @@ export interface DataSourceVariable extends Variable {
 export interface RichTextVariable extends Variable {
     value: null;
     ruleSetId: string;
+    maxCharacters?: number;
 }
 
 export type DateRestriction = RelativeDate | AbsoluteDate;

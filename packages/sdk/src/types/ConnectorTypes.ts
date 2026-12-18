@@ -130,6 +130,7 @@ export interface ConnectorToEngineMapping {
     /** @deprecated Use id instead. This property holds a string representation of the id in the form: var.<id> */
     value: string;
     id?: Id;
+    sourceField?: string; // for data source variables
     type: ConnectorMappingSource.variable;
     direction: ConnectorMappingDirection.connectorToEngine;
 }
@@ -387,6 +388,7 @@ export enum ConnectorSupportedAuth {
     OAuth2ResourceOwnerPassword = 'oAuth2ResourceOwnerPassword',
     OAuth2JwtBearer = 'oAuth2JwtBearer',
     None = 'none',
+    Chili = 'chili',
 }
 
 interface ConnectorDefinition {

@@ -47,6 +47,16 @@ describe('Next.VariableController', () => {
         getVariables: async () => getEditorResponseData(castToEditorResponse(variables)),
         setListVariableItems: async () => getEditorResponseData(castToEditorResponse(null)),
         setImageVariableUploadMinSize: async () => getEditorResponseData(castToEditorResponse(null)),
+        highlightVariableUsages: async () =>
+            getEditorResponseData(
+                castToEditorResponse({
+                    pages: [],
+                    frames: [],
+                    actionTriggers: ['action-1'],
+                    variables: [],
+                    outputDataSource: false,
+                }),
+            ),
     };
 
     beforeEach(() => {
@@ -56,6 +66,13 @@ describe('Next.VariableController', () => {
         jest.spyOn(mockEditorApi, 'getVariables');
         jest.spyOn(mockEditorApi, 'setListVariableItems');
         jest.spyOn(mockEditorApi, 'setImageVariableUploadMinSize');
+        jest.spyOn(mockEditorApi, 'highlightVariableUsages');
+    });
+
+    it('highlights the usages of a variable with the action triggers the engine sends', async () => {
+        const result = await mockedVariableController.highlightUsages(variableId);
+        expect(mockEditorApi.highlightVariableUsages).toHaveBeenCalledWith(variableId);
+        expect(result.parsedData?.actionTriggers).toStrictEqual(['action-1']);
     });
 
     it('get variable by id', async () => {

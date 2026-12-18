@@ -56,9 +56,44 @@ export type FrameType = {
 
 export type Frame = TextFrame | ImageFrame | ShapeFrame | BarcodeFrame | ComponentFrame | ComponentGridFrame;
 
+/**
+ * A point relative to the image (`0` to `1` on both axes).
+ */
+export type SmartCropPoint = {
+    x: number;
+    y: number;
+};
+
+/**
+ * A rectangle relative to the image (`0` to `1` on both axes).
+ */
+export type SmartCropArea = {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+};
+
+export type SmartCropSubjectType = {
+    subjectTypeId: string;
+    name?: string;
+    manualCropMetadata?: SmartCropData;
+};
+
+/**
+ * The smart crop analysis of an image frame's asset.
+ */
+export type SmartCropData = {
+    pointOfInterest: SmartCropPoint;
+    subjectArea: SmartCropArea;
+    subjectTypes?: SmartCropSubjectType[];
+};
+
 export type ImageFrameVariableSource = {
     type: ImageSourceTypeEnum.variable;
     id: Id;
+    /** Sent by the engine when the asset has smart crop data. */
+    smartCropData?: SmartCropData;
 };
 
 /**
@@ -68,17 +103,23 @@ export type ImageFrameVariableSource = {
 export type ImageFrameUrlSource = {
     type: ImageSourceTypeEnum.url;
     url: string;
+    /** Sent by the engine when the asset has smart crop data. */
+    smartCropData?: SmartCropData;
 };
 
 export type ImageFrameConnectorSource = {
     type: ImageSourceTypeEnum.connector;
     assetId: Id;
     id: Id;
+    /** Sent by the engine when the asset has smart crop data. */
+    smartCropData?: SmartCropData;
 };
 
 export type ImageFrameBrandkitMediaSource = {
     type: ImageSourceTypeEnum.brandKitMedia;
     name: string;
+    /** Sent by the engine when the asset has smart crop data. */
+    smartCropData?: SmartCropData;
 };
 
 export type ImageFrameSource =
@@ -132,6 +173,46 @@ export type ShapeFrame = {
     dropShadowSettings?: DropShadowSettings;
     gradient?: GradientUsage;
 };
+
+export enum TextFlowItemType {
+    paragraph = 'paragraph',
+    span = 'span',
+    text = 'text',
+    variable = 'variable',
+}
+
+/**
+ * Starts a paragraph. `style` holds the paragraph's local formatting in the document format.
+ */
+export type ParagraphTextFlowItem = {
+    type: TextFlowItemType.paragraph;
+    paragraphStyleId?: Id;
+    style?: Record<string, unknown>;
+};
+
+/**
+ * Starts a span. `style` holds the span's local formatting in the document format.
+ */
+export type SpanTextFlowItem = {
+    type: TextFlowItemType.span;
+    characterStyleId?: Id;
+    style?: Record<string, unknown>;
+};
+
+export type TextTextFlowItem = {
+    type: TextFlowItemType.text;
+    text: string;
+};
+
+export type VariableTextFlowItem = {
+    type: TextFlowItemType.variable;
+    id: Id;
+};
+
+/**
+ * One item of the `textContent` of a `Next.TextFrame`, in document order.
+ */
+export type TextFlowItem = ParagraphTextFlowItem | SpanTextFlowItem | TextTextFlowItem | VariableTextFlowItem;
 
 export type TextFrame = {
     id: Id;
@@ -202,7 +283,7 @@ export type ComponentFrame = {
     opacity: number;
     type: FrameTypeEnum.component;
     blendMode: BlendMode;
-    src: ComponentSource;
+    src: ComponentFrameSource;
     variableMappings: VariableMapping[];
 
     /**
@@ -219,7 +300,7 @@ export type ComponentGridFrame = {
     type: FrameTypeEnum.componentGrid;
     blendMode: BlendMode;
     dataSourceVariableId?: Id | null;
-    src?: ComponentSource | null;
+    src?: ComponentFrameSource | null;
     variableMappings: GridVariableMapping;
 };
 
@@ -233,6 +314,13 @@ export type ConnectorComponentSource = {
     type: ComponentSourceTypeEnum.connector;
     id: Id;
     assetId: Id | null;
+};
+
+/**
+ * A component source as the frame getters answer it: the source and the version of the component.
+ */
+export type ComponentFrameSource = ComponentSource & {
+    version?: string;
 };
 
 export type VariableMapping = {
@@ -308,7 +396,12 @@ export type DropShadowSettings = {
     angleDegrees: number;
     blurRadius: number;
     color: ColorUsage;
+    angleType?: AngleType;
 };
+
+export enum AngleType {
+    local = 'local',
+}
 
 export interface ShadowSettingsDeltaUpdate {
     distance?: {
@@ -366,6 +459,8 @@ export enum BarcodeSourceTypeEnum {
 export enum TextDirection {
     leftToRight = 'leftToRight',
     rightToLeft = 'rightToLeft',
+    auto = 'auto',
+    /** @deprecated Never sent by the engine; use `auto`. */
     weak = 'weak',
 }
 
@@ -384,6 +479,8 @@ export enum VerticalAlign {
 
 export enum BlendMode {
     normal = 'normal',
+    /** Only sent for frames of older stored documents. */
+    srcOver = 'srcOver',
     screen = 'screen',
     overlay = 'overlay',
     darken = 'darken',

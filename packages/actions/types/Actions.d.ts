@@ -251,7 +251,8 @@ declare module 'grafx-studio-actions' {
             | BooleanVariable
             | NumberVariable
             | DateVariable
-            | GroupVariable;
+            | GroupVariable
+            | DataSourceVariable;
 
         export interface VariableMethods {
             /**
@@ -322,6 +323,7 @@ declare module 'grafx-studio-actions' {
             number = 'number',
             date = 'date',
             group = 'group',
+            dataSource = 'dataSource',
         }
 
         export enum FrameType {
@@ -367,19 +369,7 @@ declare module 'grafx-studio-actions' {
          * - "sv"
          */
         export type Language =
-            | 'en_US'
-            | 'cs'
-            | 'da'
-            | 'nl'
-            | 'fi'
-            | 'fr'
-            | 'de'
-            | 'it'
-            | 'no'
-            | 'pl'
-            | 'pt_PT'
-            | 'es_ES'
-            | 'sv';
+            'en_US' | 'cs' | 'da' | 'nl' | 'fi' | 'fr' | 'de' | 'it' | 'no' | 'pl' | 'pt_PT' | 'es_ES' | 'sv';
 
         /**
          * The different values a Variable can have depending on the Variable Type.
@@ -388,8 +378,7 @@ declare module 'grafx-studio-actions' {
 
         export interface BaseVariable extends HasName {
             /**
-             * @deprecated the properly will no longer be used
-             * Whether the variable is visible
+             * @deprecated Always returns `false`, whether the variable is visible or not.
              */
             readonly isVisible: boolean;
             /**
@@ -571,6 +560,18 @@ declare module 'grafx-studio-actions' {
             readonly type: VariableType.group;
 
             readonly value: never;
+        }
+
+        /**
+         * Represents a data source variable.
+         */
+        export interface DataSourceVariable extends BaseVariable {
+            readonly type: VariableType.dataSource;
+
+            /**
+             * The id of the selected data source entry, `null` when none is selected.
+             */
+            readonly value: string | null;
         }
 
         /**

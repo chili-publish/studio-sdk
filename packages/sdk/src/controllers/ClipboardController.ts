@@ -1,4 +1,4 @@
-import { ClipboardContentType } from '../types/ClipboardTypes';
+import { ClipboardContentType, FramesClipboardContent } from '../types/ClipboardTypes';
 import { EditorAPI, Id } from '../types/CommonTypes';
 import { getEditorResponseData } from '../utils/EditorResponseData';
 
@@ -32,7 +32,7 @@ export class ClipboardController {
             await navigator.clipboard.writeText(frameData.data);
         }
 
-        return getEditorResponseData<null>(frameData);
+        return getEditorResponseData<FramesClipboardContent>(frameData);
     };
 
     /**
@@ -49,7 +49,7 @@ export class ClipboardController {
             await navigator.clipboard.writeText(frameData.data);
         }
 
-        return getEditorResponseData<null>(frameData);
+        return getEditorResponseData<FramesClipboardContent>(frameData);
     };
 
     /**

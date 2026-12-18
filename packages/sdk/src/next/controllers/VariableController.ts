@@ -1,7 +1,8 @@
-import { EditorAPI, Id } from '../../types/CommonTypes';
+import { EditorAPI, EditorResponse, Id } from '../../types/CommonTypes';
 import { ListVariableItem, Variable } from '../../types/VariableTypes';
 import { getEditorResponseData } from '../../utils/EditorResponseData';
 import { Dictionary } from '@chili-studio/connector-types';
+import { VariableUsagesReport } from '../types/VariableTypes';
 
 import {
     ConnectorGrafxRegistration,
@@ -72,6 +73,21 @@ export class VariableController {
                 items.map((item) => JSON.stringify(item)),
             )
             .then((result) => getEditorResponseData<null>(result));
+    };
+
+    /**
+     * This method highlights the usages of a variable in
+     * - pages
+     * - frames
+     * - actionTriggers
+     * - variables
+     * - outputDataSource
+     * @param id the id of the variable
+     * @returns the usages of the variable
+     */
+    highlightUsages = async (id: string): Promise<EditorResponse<VariableUsagesReport>> => {
+        const res = await this.#editorAPI;
+        return res.highlightVariableUsages(id).then((result) => getEditorResponseData<VariableUsagesReport>(result));
     };
 }
 

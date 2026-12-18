@@ -84,8 +84,12 @@ export type BasicAnimationsEmphasisType = {
         shake?: {
             direction: ShakeDirections;
         };
+        /** @deprecated Never sent by the engine; the shake direction comes in `shake.direction`. */
         vertical?: boolean;
+        /** @deprecated Never sent by the engine; the shake direction comes in `shake.direction`. */
         horizontal?: boolean;
+        headShake?: boolean;
+        /** @deprecated Never sent by the engine; use `headShake`. */
         headshake?: boolean;
         swing?: boolean;
         tada?: boolean;

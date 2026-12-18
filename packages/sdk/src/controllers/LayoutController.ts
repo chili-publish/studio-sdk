@@ -388,11 +388,11 @@ export class LayoutController {
     /**
      * Gets the display name for any layout
      * @param id the id of the layout
-     * @returns the display name
+     * @returns the display name, `null` when the layout has none
      */
     getDisplayName = async (id: string) => {
         const res = await this.#editorAPI;
-        return res.getLayoutDisplayName(id).then((result) => getEditorResponseData<string>(result));
+        return res.getLayoutDisplayName(id).then((result) => getEditorResponseData<string | null>(result));
     };
 
     /**
