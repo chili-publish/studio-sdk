@@ -54,8 +54,18 @@ export interface TextStyle {
     character?: string;
     [key: string]: number | string | Record<string, unknown> | null | boolean | undefined;
 }
+/**
+ * The text style properties to update, keyed by the values of {@link SelectedTextStyles}
+ * (the property names the engine applies, e.g. `fontSize`), not by its member names (`FONT_SIZE`).
+ *
+ * @example
+ * ```ts
+ * await sdk.textSelection.set({ [SelectedTextStyles.FONT_SIZE]: { value: 72 } });
+ * await sdk.textSelection.set({ fontSize: { value: 72 } });
+ * ```
+ */
 export type TextStyleUpdateType = {
-    [key in keyof typeof SelectedTextStyles]?: {
+    [key in SelectedTextStyles]?: {
         value: number | string | boolean;
     };
 };
