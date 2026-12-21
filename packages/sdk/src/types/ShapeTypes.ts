@@ -110,7 +110,9 @@ export interface StrokeDashPair {
  * The style stores values only, never the name of a preset. A missing value takes its default,
  * so `{}` is a solid stroke. Setting a style replaces the whole style.
  *
- * - `pattern`: 0 to 3 dash/gap pairs, in stroke weights. Lengths are finite and >= 0, a pair is not 0/0.
+ * - `pattern`: 0 to 3 dash/gap pairs, in stroke weights. Lengths are finite and >= 0, a dash is 0 (a dot)
+ *   or at least 1, and a pair is not 0/0. With a `butt` cap at least one dash is not 0, since a dash of 0
+ *   with a `butt` cap draws nothing.
  *   An empty pattern is a solid stroke. Default `[]`.
  *   The cap adds to the dash and the gap is not shortened, a dash of 0 with a round or square cap is a dot.
  * - `cap`: default `butt`. Used by the pattern only.
