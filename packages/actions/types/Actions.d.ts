@@ -15,6 +15,18 @@ declare module 'grafx-studio-actions' {
         const console: Console;
 
         /**
+         * Waits until the layout the action acts on is measured with the fonts its text needs:
+         * after `waitForLayoutToSettle()` the size of auto-growing text frames (and of the frames
+         * anchored to them) is the real one, also while the document is still loading its fonts
+         * (e.g. in a `documentLoaded` action). It is synchronous: no `await` is needed (the action
+         * is paused meanwhile). Variable changes not awaited yet are applied first. It cannot be
+         * called from a getter, a `sort` comparator, a plain promise callback or a generator (it
+         * throws a `TypeError` there). The wait does not count towards the action's time limits;
+         * when a font never arrives it gives up after 20 seconds and the action goes on.
+         */
+        function waitForLayoutToSettle(): void;
+
+        /**
          * An interface representing the trigger for executing this action.
          */
         export interface Triggers {
@@ -263,21 +275,21 @@ declare module 'grafx-studio-actions' {
              * @param value the value
              * @returns
              */
-            setValue(value: VariableValue): void;
+            setValue(value: VariableValue): Promise<void>;
 
             /**
              * Set the readonly state of a variable
              * @param value whether the variable is readonly
              * @returns
              */
-            setReadonly(value: boolean | VariableValue): void;
+            setReadonly(value: boolean | VariableValue): Promise<void>;
 
             /**
              * Set the required state of a variable
              * @param value whether the variable is required
              * @returns
              */
-            setRequired(value: boolean | VariableValue): void;
+            setRequired(value: boolean | VariableValue): Promise<void>;
 
             /**
              * @deprecated Use visibility conditions instead
@@ -285,21 +297,21 @@ declare module 'grafx-studio-actions' {
              * @param isVisible whether the variable is visible
              * @returns
              */
-            setVisible(isVisible: boolean | VariableValue): void;
+            setVisible(isVisible: boolean | VariableValue): Promise<void>;
 
             /**
              * Sets the prefix of a variable
              *
              * @param prefix the prefix to set
              */
-            setPrefix(prefix: string | null): void;
+            setPrefix(prefix: string | null): Promise<void>;
 
             /**
              * Sets the suffix of a variable
              *
              * @param suffix the suffix to set
              */
-            setSuffix(suffix: string | null): void;
+            setSuffix(suffix: string | null): Promise<void>;
         }
 
         /**
@@ -498,14 +510,14 @@ declare module 'grafx-studio-actions' {
              *
              * @param separator the decimal separator
              */
-            setDecimalSeparator(separator: NumberSeparator): void;
+            setDecimalSeparator(separator: NumberSeparator): Promise<void>;
 
             /**
              * Sets the thousands separator of the number variable.
              *
              * @param separator the thousands separator
              */
-            setThousandsSeparator(separator: NumberSeparator): void;
+            setThousandsSeparator(separator: NumberSeparator): Promise<void>;
 
             /**
              * Sets decimal places of the number variable.
@@ -518,7 +530,7 @@ declare module 'grafx-studio-actions' {
              * - 3
              * - 4
              */
-            setDecimalPlaces(decimalPlaces: number): void;
+            setDecimalPlaces(decimalPlaces: number): Promise<void>;
         }
 
         /**
@@ -557,14 +569,14 @@ declare module 'grafx-studio-actions' {
              *
              * @param displayFormat the display format (`'yyyy-MM-dd'`)
              */
-            setDisplayFormat(displayFormat: string): void;
+            setDisplayFormat(displayFormat: string): Promise<void>;
 
             /**
              * Sets the language of the date variable.
              *
              * @param language the language (`'en_US'`, `'fi'`, `'fr'`...)
              */
-            setLanguage(language: Language): void;
+            setLanguage(language: Language): Promise<void>;
         }
 
         export interface GroupVariable extends BaseVariable {
@@ -680,7 +692,7 @@ declare module 'grafx-studio-actions' {
              * @param value the value
              * @returns
              */
-            setValue(name: string | Variable, value: VariableValue): void;
+            setValue(name: string | Variable, value: VariableValue): Promise<void>;
 
             /**
              * Gets the value of a variable
@@ -713,7 +725,7 @@ declare module 'grafx-studio-actions' {
              * @param value whether the variable is readonly
              * @returns
              */
-            setReadonly(name: string | Variable, value: boolean | VariableValue): void;
+            setReadonly(name: string | Variable, value: boolean | VariableValue): Promise<void>;
 
             /**
              * Set the required state of a variable
@@ -721,7 +733,7 @@ declare module 'grafx-studio-actions' {
              * @param value whether the variable is required
              * @returns
              */
-            setRequired(name: string | Variable, value: boolean | VariableValue): void;
+            setRequired(name: string | Variable, value: boolean | VariableValue): Promise<void>;
 
             /**
              * @deprecated Use visibility conditions instead
@@ -730,7 +742,7 @@ declare module 'grafx-studio-actions' {
              * @param isVisible whether the variable is visible
              * @returns
              */
-            setVisible(name: string | Variable, isVisible: boolean | VariableValue): void;
+            setVisible(name: string | Variable, isVisible: boolean | VariableValue): Promise<void>;
 
             /**
              * Sets the prefix of a variable
@@ -738,7 +750,7 @@ declare module 'grafx-studio-actions' {
              * @param name the variable name
              * @param prefix the prefix to set
              */
-            setPrefix(name: string | Variable, prefix: string | null): void;
+            setPrefix(name: string | Variable, prefix: string | null): Promise<void>;
 
             /**
              * Sets the suffix of a variable
@@ -746,7 +758,7 @@ declare module 'grafx-studio-actions' {
              * @param name the variable name
              * @param suffix the suffix to set
              */
-            setSuffix(name: string | Variable, suffix: string | null): void;
+            setSuffix(name: string | Variable, suffix: string | null): Promise<void>;
         }
 
         /**

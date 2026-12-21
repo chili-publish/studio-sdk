@@ -157,9 +157,10 @@ function getImageVariableValue(variableName: string | Variable): string {
  *
  * @param {string | Variable} variableName - The name of the variable to update.
  * @param {VariableValue} value - The new variable value (ensure correct types are used). Text variables should get a string value, Boolean variables should get a boolean value, List variables should get the item to select as a string.
+ * @returns {Promise<void>} Resolves once the change (and what it implies, e.g. an image's metadata) is applied: await it before reading the result.
  */
-function setVariableValue(variableName: string | Variable, value: VariableValue) {
-    studio.variables.setValue(variableName, value);
+function setVariableValue(variableName: string | Variable, value: VariableValue): Promise<void> {
+    return studio.variables.setValue(variableName, value);
 }
 
 /**
@@ -170,9 +171,10 @@ function setVariableValue(variableName: string | Variable, value: VariableValue)
  *
  * @param {string | Variable} variableName - The name of the variable to update.
  * @param {string} value - The new text variable value.
+ * @returns {Promise<void>} Resolves once the change (and what it implies, e.g. an image's metadata) is applied: await it before reading the result.
  */
-function setTextVariableValue(variableName: string | Variable, value: string) {
-    studio.variables.setValue(variableName, value);
+function setTextVariableValue(variableName: string | Variable, value: string): Promise<void> {
+    return studio.variables.setValue(variableName, value);
 }
 
 /**
@@ -180,9 +182,10 @@ function setTextVariableValue(variableName: string | Variable, value: string) {
  *
  * @param {string | Variable} variableName - The name of the variable to update.
  * @param {boolean} value - The new boolean variable value.
+ * @returns {Promise<void>} Resolves once the change (and what it implies, e.g. an image's metadata) is applied: await it before reading the result.
  */
-function setBooleanVariableValue(variableName: string | Variable, value: boolean) {
-    studio.variables.setValue(variableName, value);
+function setBooleanVariableValue(variableName: string | Variable, value: boolean): Promise<void> {
+    return studio.variables.setValue(variableName, value);
 }
 
 /**
@@ -190,9 +193,10 @@ function setBooleanVariableValue(variableName: string | Variable, value: boolean
  *
  * @param {string | Variable} variableName - The name of the variable to update.
  * @param {number} value - The new number variable value.
+ * @returns {Promise<void>} Resolves once the change (and what it implies, e.g. an image's metadata) is applied: await it before reading the result.
  */
-function setNumberVariableValue(variableName: string | Variable, value: number) {
-    studio.variables.setValue(variableName, value);
+function setNumberVariableValue(variableName: string | Variable, value: number): Promise<void> {
+    return studio.variables.setValue(variableName, value);
 }
 
 /**
@@ -200,9 +204,10 @@ function setNumberVariableValue(variableName: string | Variable, value: number) 
  *
  * @param {string | Variable} variableName - The name of the variable to update.
  * @param {string | Date | null} value - The new date variable value in UTC as a string, date object or null to reset.
+ * @returns {Promise<void>} Resolves once the change (and what it implies, e.g. an image's metadata) is applied: await it before reading the result.
  */
-function setDateVariableValue(variableName: string | Variable, value: string | Date | null) {
-    studio.variables.setValue(variableName, value);
+function setDateVariableValue(variableName: string | Variable, value: string | Date | null): Promise<void> {
+    return studio.variables.setValue(variableName, value);
 }
 
 /**
@@ -210,9 +215,10 @@ function setDateVariableValue(variableName: string | Variable, value: string | D
  *
  * @param {string | Variable} variableName - The name of the variable to update.
  * @param {string} value - The new list variable selected value.
+ * @returns {Promise<void>} Resolves once the change (and what it implies, e.g. an image's metadata) is applied: await it before reading the result.
  */
-function setListVariableValue(variableName: string | Variable, value: string) {
-    studio.variables.setValue(variableName, value);
+function setListVariableValue(variableName: string | Variable, value: string): Promise<void> {
+    return studio.variables.setValue(variableName, value);
 }
 
 /**
@@ -220,9 +226,10 @@ function setListVariableValue(variableName: string | Variable, value: string) {
  *
  * @param {string | Variable} variableName - The name of the variable to update.
  * @param {string} value - The new image variable value.
+ * @returns {Promise<void>} Resolves once the change (and what it implies, e.g. an image's metadata) is applied: await it before reading the result.
  */
-function setImageVariableValue(variableName: string | Variable, value: string) {
-    studio.variables.setValue(variableName, value);
+function setImageVariableValue(variableName: string | Variable, value: string): Promise<void> {
+    return studio.variables.setValue(variableName, value);
 }
 
 /**
@@ -243,9 +250,10 @@ function getVariableIsVisible(name: string | Variable): boolean {
  *
  * @param {string | Variable} name - The name of the variable to update or a variable object.
  * @param {boolean} visibility - `true` to make the variable visible, `false` to hide it.
+ * @returns {Promise<void>} Resolves once the change (and what it implies, e.g. an image's metadata) is applied: await it before reading the result.
  */
-function setVariableVisible(name: string | Variable, visibility: VariableValue) {
-    studio.variables.setVisible(name, visibility);
+function setVariableVisible(name: string | Variable, visibility: VariableValue): Promise<void> {
+    return studio.variables.setVisible(name, visibility);
 }
 
 /**
@@ -253,9 +261,10 @@ function setVariableVisible(name: string | Variable, visibility: VariableValue) 
  *
  * @param {string | Variable} fromName - The name of the variable or a variable object to copy from.
  * @param {string | Variable} toName - The name of the variable or a variable object to copy to.
+ * @returns {Promise<void>} Resolves once the change (and what it implies, e.g. an image's metadata) is applied: await it before reading the result.
  */
-function copyVariableValueFromTo(fromName: string | Variable, toName: string | Variable) {
-    setVariableValue(toName, getVariableValue(fromName));
+function copyVariableValueFromTo(fromName: string | Variable, toName: string | Variable): Promise<void> {
+    return setVariableValue(toName, getVariableValue(fromName));
 }
 
 /**
@@ -304,8 +313,9 @@ function getSelectedItemFromListVariable(variableName: string | Variable) {
  * @param {string | VariableValue} item - The item to select, null to deselect, or text-based variables are also allowed.
  *
  * @throws {Error} If the variable is not of type 'list' or if the selected item is not a string or undefined.
+ * @returns {Promise<void>} Resolves once the change (and what it implies, e.g. an image's metadata) is applied: await it before reading the result.
  */
-function setSelectedItemFromListVariable(variableName: string | Variable, item: string | VariableValue) {
+function setSelectedItemFromListVariable(variableName: string | Variable, item: string | VariableValue): Promise<void> {
     const list = studio.variables.byName(variableName);
 
     if (list.type !== 'list') {
@@ -316,7 +326,7 @@ function setSelectedItemFromListVariable(variableName: string | Variable, item: 
         throw new Error('Expected the selected item to be of type string, but got one of type ' + typeof item);
     }
 
-    setVariableValue(variableName, item);
+    return setVariableValue(variableName, item);
 }
 
 /**
@@ -324,9 +334,10 @@ function setSelectedItemFromListVariable(variableName: string | Variable, item: 
  *
  * @param variableName The name of the variable or a variable object.
  * @param {string | null | VariableValue} prefix The prefix to set or clear
+ * @returns {Promise<void>} Resolves once the change (and what it implies, e.g. an image's metadata) is applied: await it before reading the result.
  */
-function setVariablePrefix(variableName: string | Variable, prefix: string | null) {
-    studio.variables.setPrefix(variableName, prefix);
+function setVariablePrefix(variableName: string | Variable, prefix: string | null): Promise<void> {
+    return studio.variables.setPrefix(variableName, prefix);
 }
 
 /**
@@ -334,9 +345,10 @@ function setVariablePrefix(variableName: string | Variable, prefix: string | nul
  *
  * @param variableName The name of the variable or a variable object.
  * @param {string | null | VariableValue} suffix The suffix to set or clear.
+ * @returns {Promise<void>} Resolves once the change (and what it implies, e.g. an image's metadata) is applied: await it before reading the result.
  */
-function setVariableSuffix(variableName: string | Variable, suffix: string | null) {
-    studio.variables.setSuffix(variableName, suffix);
+function setVariableSuffix(variableName: string | Variable, suffix: string | null): Promise<void> {
+    return studio.variables.setSuffix(variableName, suffix);
 }
 
 /**
@@ -345,11 +357,12 @@ function setVariableSuffix(variableName: string | Variable, suffix: string | nul
  * @param {string | Variable} variableName - The name of the number variable or a variable object.
  *
  * @param separator The decimal separator (`''`, `'.'`, `','`, `' '`).
+ * @returns {Promise<void>} Resolves once the change (and what it implies, e.g. an image's metadata) is applied: await it before reading the result.
  */
-function setNumberVariableDecimalSeparator(variableName: string | Variable, separator: NumberSeparator) {
+function setNumberVariableDecimalSeparator(variableName: string | Variable, separator: NumberSeparator): Promise<void> {
     const numberVar = getNumberVariable(variableName);
 
-    numberVar.setDecimalSeparator(separator);
+    return numberVar.setDecimalSeparator(separator);
 }
 
 /**
@@ -358,11 +371,12 @@ function setNumberVariableDecimalSeparator(variableName: string | Variable, sepa
  * @param {string | Variable} variableName - The name of the number variable or a variable object.
  *
  * @param decimalPlaces The decimal places (`0`, `1`, `2`, `3`, `4`).
+ * @returns {Promise<void>} Resolves once the change (and what it implies, e.g. an image's metadata) is applied: await it before reading the result.
  */
-function setNumberVariableDecimalPlaces(variableName: string | Variable, decimalPlaces: number) {
+function setNumberVariableDecimalPlaces(variableName: string | Variable, decimalPlaces: number): Promise<void> {
     const numberVar = getNumberVariable(variableName);
 
-    numberVar.setDecimalPlaces(decimalPlaces);
+    return numberVar.setDecimalPlaces(decimalPlaces);
 }
 
 /**
@@ -371,11 +385,12 @@ function setNumberVariableDecimalPlaces(variableName: string | Variable, decimal
  * @param {string | Variable} variableName - The name of the number variable or a variable object.
  *
  * @param separator The thousands separator (`''`, `'.'`, `','`, `' '`).
+ * @returns {Promise<void>} Resolves once the change (and what it implies, e.g. an image's metadata) is applied: await it before reading the result.
  */
-function setNumberVariableThousandsSeparator(variableName: string | Variable, separator: NumberSeparator) {
+function setNumberVariableThousandsSeparator(variableName: string | Variable, separator: NumberSeparator): Promise<void> {
     const numberVar = getNumberVariable(variableName);
 
-    numberVar.setThousandsSeparator(separator);
+    return numberVar.setThousandsSeparator(separator);
 }
 
 /**
@@ -404,11 +419,12 @@ function setNumberVariableThousandsSeparator(variableName: string | Variable, se
  * @param {string | Variable} variableName - The name of the date variable or a variable object.
  *
  * @param displayFormat The display format (`'yyyy-MM-dd'`).
+ * @returns {Promise<void>} Resolves once the change (and what it implies, e.g. an image's metadata) is applied: await it before reading the result.
  */
-function setDateVariableDisplayFormat(variableName: string | Variable, displayFormat: string) {
+function setDateVariableDisplayFormat(variableName: string | Variable, displayFormat: string): Promise<void> {
     const dateVar = getDateVariable(variableName);
 
-    dateVar.setDisplayFormat(displayFormat);
+    return dateVar.setDisplayFormat(displayFormat);
 }
 
 /**
@@ -417,11 +433,12 @@ function setDateVariableDisplayFormat(variableName: string | Variable, displayFo
  * @param {string | Variable} variableName - The name of the date variable or a variable object.
  *
  * @param language The language (`'en_US'`, `'fi'`, `'fr'`...).
+ * @returns {Promise<void>} Resolves once the change (and what it implies, e.g. an image's metadata) is applied: await it before reading the result.
  */
-function setDateVariableLanguage(variableName: string | Variable, language: Language) {
+function setDateVariableLanguage(variableName: string | Variable, language: Language): Promise<void> {
     const dateVar = getDateVariable(variableName);
 
-    dateVar.setLanguage(language);
+    return dateVar.setLanguage(language);
 }
 
 /**
