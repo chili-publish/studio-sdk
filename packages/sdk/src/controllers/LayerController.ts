@@ -1,6 +1,6 @@
 import { EditorAPI, Id } from '../types/CommonTypes';
 import { getEditorResponseData } from '../utils/EditorResponseData';
-import { Layer, LayerProperties, LayerPropertiesUpdate } from '../types/LayerTypes';
+import { Layer, LayerOutputMode, LayerProperties, LayerPropertiesUpdate } from '../types/LayerTypes';
 import { UpdateZIndexMethod } from '../types/FrameTypes';
 
 /**
@@ -184,9 +184,11 @@ export class LayerController {
     };
 
     /**
-     * This method sets the properties of a layer on a layout.
+     * This method sets the visibility of a layer on a layout.
+     * The visibility mode and the visibility conditions are inherited and overridden as one block.
+     * Whether a layer is included in output is not set per layout: use `setOutputProperties` for that.
      * @param layerId the id of the layer
-     * @param properties the properties to change, the omitted ones stay unchanged
+     * @param properties the visibility settings to change, the omitted ones stay unchanged
      * @param layoutId the id of the layout, when omitted the selected layout is used
      * @returns
      */
@@ -198,8 +200,23 @@ export class LayerController {
     };
 
     /**
-     * This method resets the properties of a layer on a child layout, so the layer gets them from the parent layout again
+     * This method sets whether a layer is included in output.
+     * It is one value per layer for the whole document, like the locked state: it applies to every layout,
+     * isn't inherited and can't be overridden on a layout.
+     * An unknown layer id or output mode throws an error.
+     * @param layerId the id of the layer
+     * @param outputMode whether the layer is included in output, `sameAsVisibility` by default
+     * @returns
+     */
+    setOutputProperties = async (layerId: Id, outputMode: LayerOutputMode) => {
+        const res = await this.#editorAPI;
+        return res.setLayerOutputProperties(layerId, outputMode).then((result) => getEditorResponseData<null>(result));
+    };
+
+    /**
+     * This method resets the visibility of a layer on a child layout, so the layer gets it from the parent layout again
      * and its `visibilityProperties.isOverride` becomes `false`. The overrides of other layers stay unchanged.
+     * Whether the layer is included in output doesn't change.
      * Nothing happens when the layout doesn't override the layer.
      * A top layout has no parent to inherit from, so it throws an error, also when it is used because it is selected.
      * An unknown layer id or layout id also throws an error.
