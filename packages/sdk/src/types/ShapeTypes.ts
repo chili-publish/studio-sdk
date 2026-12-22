@@ -29,6 +29,12 @@ export interface ShapeProperties {
      * @experimental This property is experimental and may be changed in the future.
      */
     strokeJoin?: StrokeLineJoin;
+    /**
+     * How far a `miter` join may reach, in stroke weights, before it is drawn as a bevel: 1 to 500. Default `32`.
+     * A value outside 1..500 is refused with error code 403212.
+     * @experimental This property is experimental and may be changed in the future.
+     */
+    strokeMiterLimit?: number;
     allCornersSame?: boolean;
 }
 
@@ -50,6 +56,12 @@ export interface ShapeContainerProperties {
      * @experimental This property is experimental and may be changed in the future.
      */
     strokeJoin?: StrokeLineJoin;
+    /**
+     * How far a `miter` join may reach, in stroke weights, before it is drawn as a bevel: 1 to 500. Default `32`.
+     * A value outside 1..500 is refused with error code 403212.
+     * @experimental This property is experimental and may be changed in the future.
+     */
+    strokeMiterLimit?: number;
     allCornersSame: boolean;
 }
 
@@ -105,7 +117,7 @@ export interface StrokeDashPair {
 
 /**
  * The line style of a stroke: its dash pattern, the cap of the dashes and where the pattern starts.
- * Alignment and join are separate stroke properties (`strokeAlignment`, `strokeJoin`).
+ * Alignment, join and miter limit are separate stroke properties (`strokeAlignment`, `strokeJoin`, `strokeMiterLimit`).
  *
  * The style stores values only, never the name of a preset. A missing value takes its default,
  * so `{}` is a solid stroke. Setting a style replaces the whole style.
