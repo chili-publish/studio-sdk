@@ -41,6 +41,16 @@ describe('TextStyleController', () => {
         expect(memberNames).toBeDefined();
     });
 
+    it('Should set the alignment of the last line of a paragraph', async () => {
+        await mockedTextStyleController.set({
+            [SelectedTextStyles.TEXT_ALIGN]: { value: 'justify' },
+            [SelectedTextStyles.TEXT_ALIGN_LAST]: { value: 'left' },
+        });
+        expect(mockEditorApi.selectedTextStyleDeltaUpdate).toHaveBeenLastCalledWith(
+            '{"textAlign":{"value":"justify"},"textAlignLast":{"value":"left"}}',
+        );
+    });
+
     it('Should take a color usage update for the color properties', async () => {
         const value = { type: ColorUsageType.brandKit, id: 'color-id' };
         await mockedTextStyleController.set({
