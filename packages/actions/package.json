@@ -1,6 +1,6 @@
 {
     "name": "actions",
-    "version": "1.51.0-alpha.2",
+    "version": "1.52.0-alpha.0",
     "apiVersion": "1.0",
     "license": "MIT",
     "scripts": {
