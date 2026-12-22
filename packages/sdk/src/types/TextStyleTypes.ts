@@ -1,4 +1,4 @@
-import { ColorUsage } from './ColorStyleTypes';
+import { ColorUsage, ColorUsageUpdate } from './ColorStyleTypes';
 import { VerticalAlign } from './FrameTypes';
 
 export enum FontWeights {
@@ -54,19 +54,41 @@ export interface TextStyle {
     character?: string;
     [key: string]: number | string | Record<string, unknown> | null | boolean | undefined;
 }
+
+/**
+ * The {@link SelectedTextStyles} that hold a color.
+ */
+type ColorTextStyles = SelectedTextStyles.COLOR | SelectedTextStyles.STROKE_COLOR | SelectedTextStyles.BACKGROUND_COLOR;
+
+/**
+ * The {@link SelectedTextStyles} the engine ignores in a text selection update.
+ */
+type UnsupportedTextStyles =
+    | SelectedTextStyles.FONT_STYLE
+    | SelectedTextStyles.LETTER_SPACING
+    | SelectedTextStyles.VERTICAL_ALIGN
+    | SelectedTextStyles.FILL_COLOR
+    | SelectedTextStyles.DROP_SHADOW_COLOR
+    | SelectedTextStyles.BLEND_MODE
+    | SelectedTextStyles.OPACITY;
+
 /**
  * The text style properties to update, keyed by the values of {@link SelectedTextStyles}
  * (the property names the engine applies, e.g. `fontSize`), not by its member names (`FONT_SIZE`).
+ * The values the engine ignores, such as `opacity` and `letterSpacing`, are left out.
+ *
+ * The color properties (`color`, `strokeColor` and `backgroundColor`) take a {@link ColorUsageUpdate}.
  *
  * @example
  * ```ts
  * await sdk.textSelection.set({ [SelectedTextStyles.FONT_SIZE]: { value: 72 } });
  * await sdk.textSelection.set({ fontSize: { value: 72 } });
+ * await sdk.textSelection.set({ color: { value: { type: ColorUsageType.brandKit, id: colorId } } });
  * ```
  */
 export type TextStyleUpdateType = {
-    [key in SelectedTextStyles]?: {
-        value: number | string | boolean;
+    [key in Exclude<SelectedTextStyles, UnsupportedTextStyles>]?: {
+        value: key extends ColorTextStyles ? ColorUsageUpdate : number | string | boolean;
     };
 };
 
