@@ -125,6 +125,10 @@ export type ShapeFrame = {
          * @experimental This property is experimental and may be changed in the future.
          */
         strokeJoin?: StrokeLineJoin;
+        /**
+         * @experimental This property is experimental and may be changed in the future.
+         */
+        strokeMiterLimit?: number;
         allCornersSame: boolean;
         fillOverprint: boolean;
         strokeOverprint: boolean;
