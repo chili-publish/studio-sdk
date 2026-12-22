@@ -158,6 +158,9 @@ export type {
     OverflowDocumentIssue,
 } from './types/DocumentTypes';
 
+export type { UndoSession } from './controllers/UndoSessionController';
+export type { UndoSessionState, UndoSessionStep } from './types/UndoTypes';
+
 export type {
     AppearanceProperties,
     DisplayColor,

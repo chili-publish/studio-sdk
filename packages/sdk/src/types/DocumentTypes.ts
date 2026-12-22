@@ -8,6 +8,7 @@ import { BlendMode, FrameTypeEnum } from './FrameTypes';
 import { LayoutIntent, LayoutType } from './LayoutTypes';
 import { ParagraphStyle } from './ParagraphStyleTypes';
 import { ShapeProperties } from './ShapeTypes';
+import { UndoSessionState } from './UndoTypes';
 import { Variable } from './VariableTypes';
 
 export type DocumentError = { error: Record<string, unknown>; code: number };
@@ -58,6 +59,11 @@ export type UndoState = {
     canRedo: boolean;
     undoItemName: OperationName;
     redoItemName: OperationName;
+    /**
+     * The open undo session (see `SDK.undoManager.session`). Only there while one is open: `canUndo` and `canRedo`
+     * are `false` then.
+     */
+    session?: UndoSessionState;
 };
 
 export type OperationName = { translationKey: number; name: string };
