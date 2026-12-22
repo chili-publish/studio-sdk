@@ -123,6 +123,7 @@ export type {
     InjectedDataSourceVariableSource,
     ConnectorDataSourceVariableSource,
     DataSourceVariableSource,
+    DataSourceVariableMapping,
 } from './types/VariableTypes';
 
 export type { Color, ColorUpdate, DocumentColor } from './types/ColorStyleTypes';

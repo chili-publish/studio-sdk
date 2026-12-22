@@ -2,6 +2,7 @@ import { VariableController } from '../../controllers/VariableController';
 import {
     DataSourceVariable,
     DataSourceVariableDisplayOptionsType,
+    DataSourceVariableMapping,
     Day,
     ImageVariable,
     ListVariable,
@@ -99,6 +100,7 @@ describe('VariableController', () => {
             model: [{ name: 'id', type: 'singleLine' }],
             itemIdPropertyName: 'id',
         },
+        mappings: [],
     };
 
     const mockEditorApi: EditorAPI = {
@@ -153,6 +155,7 @@ describe('VariableController', () => {
         setDataSourceVariableSourceType: async () => getEditorResponseData(castToEditorResponse(null)),
         setInjectedDataSourceVariableModel: async () => getEditorResponseData(castToEditorResponse(null)),
         setDataSourceVariableConnector: async () => getEditorResponseData(castToEditorResponse('newConnectorId')),
+        setDataSourceVariableMappings: async () => getEditorResponseData(castToEditorResponse(null)),
     };
 
     beforeEach(() => {
@@ -201,6 +204,7 @@ describe('VariableController', () => {
         jest.spyOn(mockEditorApi, 'setDataSourceVariableSourceType');
         jest.spyOn(mockEditorApi, 'setInjectedDataSourceVariableModel');
         jest.spyOn(mockEditorApi, 'setDataSourceVariableConnector');
+        jest.spyOn(mockEditorApi, 'setDataSourceVariableMappings');
     });
 
     it('get variable by id', async () => {
@@ -790,5 +794,22 @@ describe('VariableController', () => {
         await mockedVariableController.dataSource.removeConnector('1');
         expect(mockEditorApi.setDataSourceVariableConnector).toHaveBeenCalledTimes(1);
         expect(mockEditorApi.setDataSourceVariableConnector).toHaveBeenCalledWith('1', null);
+    });
+
+    it('sets the mappings for a data source variable', async () => {
+        const mappings: DataSourceVariableMapping[] = [
+            { sourceField: 'name', target: 'name-variable-id' },
+            { sourceField: 'city', target: 'city-variable-id' },
+        ];
+        const response = await mockedVariableController.dataSource.setMappings('1', mappings);
+        expect(mockEditorApi.setDataSourceVariableMappings).toHaveBeenCalledTimes(1);
+        expect(mockEditorApi.setDataSourceVariableMappings).toHaveBeenCalledWith('1', JSON.stringify(mappings));
+        expect(response?.success).toBe(true);
+    });
+
+    it('clears the mappings for a data source variable with an empty list', async () => {
+        await mockedVariableController.dataSource.setMappings('1', []);
+        expect(mockEditorApi.setDataSourceVariableMappings).toHaveBeenCalledTimes(1);
+        expect(mockEditorApi.setDataSourceVariableMappings).toHaveBeenCalledWith('1', '[]');
     });
 });
