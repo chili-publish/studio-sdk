@@ -9,6 +9,7 @@ import {
 } from '@chili-studio/connector-types';
 import {
     DataSourceVariableDisplayOptionsType,
+    DataSourceVariableMapping,
     DateRestriction,
     DateVariablePropertiesDeltaUpdate,
     Day,
@@ -413,6 +414,22 @@ class DataSourceVariable {
         const res = await this.#editorAPI;
         return res
             .setDataSourceVariableConnector(variableId, null)
+            .then((result) => getEditorResponseData<null>(result));
+    };
+
+    /**
+     * Sets the mappings of a data source variable. Each mapping writes a column of the
+     * variable's row onto a template variable. A template variable can have only one writer.
+     * The given list replaces the previous one; an empty list clears the mappings.
+     *
+     * @param variableId the id of the data source variable to update
+     * @param mappings the mappings to set for the data source variable
+     * @returns
+     */
+    setMappings = async (variableId: string, mappings: DataSourceVariableMapping[]) => {
+        const res = await this.#editorAPI;
+        return res
+            .setDataSourceVariableMappings(variableId, JSON.stringify(mappings))
             .then((result) => getEditorResponseData<null>(result));
     };
 }

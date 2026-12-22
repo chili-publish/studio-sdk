@@ -127,6 +127,11 @@ export interface DataSourceVariable extends Variable {
     value?: DataSourceVariableSource;
     displayOptions: DataSourceVariableDisplayOptions;
     entryId?: RowId;
+    /**
+     * Writes columns of the variable's row onto template variables.
+     * Always present; empty when the variable has no mappings.
+     */
+    mappings: DataSourceVariableMapping[];
 }
 
 export interface RichTextVariable extends Variable {
@@ -361,3 +366,17 @@ export interface DataSourceVariableDisplayOptionsList {
 
 export type DataSourceVariableDisplayOptions =
     DataSourceVariableDisplayOptionsTable | DataSourceVariableDisplayOptionsList;
+
+/**
+ * Maps one column of a data source variable's row onto a template variable.
+ */
+export type DataSourceVariableMapping = {
+    /**
+     * The name of the column in the data source variable's row.
+     */
+    sourceField: string;
+    /**
+     * The id of the template variable the column is written to.
+     */
+    target: Id;
+};
