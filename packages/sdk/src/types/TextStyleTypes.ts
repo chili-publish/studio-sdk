@@ -172,6 +172,7 @@ export enum SelectedTextStyles {
     LETTER_SPACING = 'letterSpacing',
     LINE_HEIGHT = 'lineHeight',
     TEXT_ALIGN = 'textAlign',
+    TEXT_ALIGN_LAST = 'textAlignLast',
     VERTICAL_ALIGN = 'verticalAlign',
     TYPOGRAPHIC_CASE = 'typographicCase',
     SUB_SUPER_SCRIPT = 'subSuperScript',
