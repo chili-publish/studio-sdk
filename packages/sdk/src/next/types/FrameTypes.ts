@@ -1,6 +1,5 @@
 import { Id } from '../../types/CommonTypes';
 import type * as Current from '../../types/FrameTypes';
-import { BarcodeType } from './BarcodeTypes';
 
 export type Frame = TextFrame | ImageFrame | ShapeFrame | BarcodeFrame | ComponentFrame | ComponentGridFrame;
 
@@ -37,9 +36,8 @@ export type ShapeFrame = Omit<Current.ShapeFrame, 'dropShadowSettings'> & {
     dropShadowSettings?: DropShadowSettings;
 };
 
-export type BarcodeFrame = Omit<Current.BarcodeFrame, 'barcodeProperties' | 'barcodeType' | 'dropShadowSettings'> & {
+export type BarcodeFrame = Omit<Current.BarcodeFrame, 'barcodeProperties' | 'dropShadowSettings'> & {
     barcodeProperties: Omit<Current.BarcodeFrame['barcodeProperties'], 'enableBarColor'>;
-    barcodeType: BarcodeType;
     dropShadowSettings?: DropShadowSettings;
 };
 
@@ -47,6 +45,7 @@ export type BarcodeFrame = Omit<Current.BarcodeFrame, 'barcodeProperties' | 'bar
  * A component source as the frame getters send it.
  */
 export type ComponentFrameSource = Omit<Current.ComponentSource, 'assetId'> & {
+    /** Always sent: the engine requires an asset id on every component source. */
     assetId: Id;
     /** The version of the component, `''` when it has none. */
     version: string;

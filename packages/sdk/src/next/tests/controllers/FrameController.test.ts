@@ -9,7 +9,7 @@ import {
 } from '../../../types/FrameTypes';
 import { castToEditorResponse, getEditorResponseData } from '../../../utils/EditorResponseData';
 import { FrameController } from '../../controllers/FrameController';
-import { BarcodeType } from '../../types/BarcodeTypes';
+import { BarcodeType } from '../../../types/BarcodeTypes';
 import { FrameConfiguration } from '../../types/FrameTypes';
 
 let mockedFrameController: FrameController;

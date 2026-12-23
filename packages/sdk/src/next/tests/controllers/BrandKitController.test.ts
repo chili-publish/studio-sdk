@@ -39,6 +39,16 @@ describe('Next.BrandKitController', () => {
         expect(response.parsedData?.paragraphStyles[0].value.indentEnd).toBe('2 mm');
     });
 
+    it('Should return the brand kit without id, version and name when the engine leaves them out', async () => {
+        jest.spyOn(mockEditorApi, 'getBrandKit').mockResolvedValueOnce(
+            getEditorResponseData(castToEditorResponse({ paragraphStyles: [] })),
+        );
+        const result = (await mockedBrandKitController.get()).parsedData;
+        expect(result?.id).toBeUndefined();
+        expect(result?.version).toBeUndefined();
+        expect(result?.name).toBeUndefined();
+    });
+
     it('Should set the brand kit and return it with the paragraph style indents the engine sends', async () => {
         const apiBrandKit = { id: 'brand-kit-1' } as APIBrandKit;
         const response = await mockedBrandKitController.set(apiBrandKit);

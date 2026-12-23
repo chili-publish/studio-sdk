@@ -10,6 +10,24 @@ export interface ListVariable extends Variable {
     suffix?: ValueWithStyle;
 }
 
+/**
+ * A long text variable as the variable getters send it.
+ */
+export type LongTextVariable = Omit<Current.LongTextVariable, 'isDontBreak'>;
+
+/**
+ * A group variable as the variable getters send it.
+ */
+export type GroupVariable = Omit<Current.GroupVariable, 'occurrences'>;
+
+/**
+ * A date variable as the variable getters send it.
+ */
+export type DateVariable = Omit<Current.DateVariable, 'excludedDays'> & {
+    /** Not sent when the variable has no excluded days. */
+    excludedDays?: Current.Day[];
+};
+
 export type VariableUsagesReport = Omit<Current.VariableUsagesReport, 'actionTrigger'> & {
     actionTriggers: Id[];
 };
