@@ -119,8 +119,11 @@ export interface StrokeDashPair {
  * The line style of a stroke: its dash pattern, the cap of the dashes and where the pattern starts.
  * Alignment, join and miter limit are separate stroke properties (`strokeAlignment`, `strokeJoin`, `strokeMiterLimit`).
  *
- * The style stores values only, never the name of a preset. A missing value takes its default,
- * so `{}` is a solid stroke. Setting a style replaces the whole style.
+ * The style stores values only, never the name of a preset. A frame always reports every value.
+ * An update changes the values it sends only: a missing value keeps the one of the frame, so
+ * `{ cap: StrokeLineCap.round }` keeps the pattern and the corners, and `{ pattern: [] }` makes the
+ * stroke solid. The style the update gives the frame is checked as a whole: a `butt` cap sent alone
+ * on a pattern of dots is refused (403211).
  *
  * - `pattern`: 0 to 3 dash/gap pairs, in stroke weights. Lengths are finite and >= 0, a dash is 0 (a dot)
  *   or at least 1, and a pair is not 0/0. With a `butt` cap at least one dash is not 0, since a dash of 0
