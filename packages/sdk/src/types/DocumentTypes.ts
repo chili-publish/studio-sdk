@@ -18,32 +18,59 @@ export enum DocumentIssueTypeEnum {
     actionRegister = 'actionRegister',
     actionExecution = 'actionExecution',
     actionCircular = 'actionCircular',
+    variableMapping = 'variableMapping',
+    unconfiguredGridDataSource = 'unconfiguredGridDataSource',
 }
 
-export type OverflowDocumentIssue = {
+type DocumentIssueBase = {
+    /**
+     * The component frame whose component document has the issue. Not sent for issues of the document itself.
+     */
+    componentFrameId?: Id;
+};
+
+export type OverflowDocumentIssue = DocumentIssueBase & {
     frameId: Id;
     type: DocumentIssueTypeEnum.overflow;
 };
 
-export type FontLoadingDocumentIssue = {
+export type FontLoadingDocumentIssue = DocumentIssueBase & {
     fontId: string;
     name: string;
     type: DocumentIssueTypeEnum.fontLoading;
 };
 
-export type ActionExecutionDocumentIssue = {
+export type ActionExecutionDocumentIssue = DocumentIssueBase & {
     actionId: string;
     type: DocumentIssueTypeEnum.actionExecution;
 };
 
-export type ActionRegisterDocumentIssue = {
+export type ActionRegisterDocumentIssue = DocumentIssueBase & {
     actionId: string;
     type: DocumentIssueTypeEnum.actionRegister;
 };
 
-export type ActionCircularDocumentIssue = {
+export type ActionCircularDocumentIssue = DocumentIssueBase & {
     eventChain: ActionEventErrorData[];
     type: DocumentIssueTypeEnum.actionCircular;
+};
+
+/**
+ * The mapping of component frame `frameId` onto variable `variableId` reads a data source column the model lacks.
+ */
+export type VariableMappingDocumentIssue = DocumentIssueBase & {
+    frameId: Id;
+    variableId: Id;
+    type: DocumentIssueTypeEnum.variableMapping;
+};
+
+/**
+ * Component grid `frameId` reads the data source variable `variableId`, which is not configured.
+ */
+export type UnconfiguredGridDataSourceDocumentIssue = DocumentIssueBase & {
+    frameId: Id;
+    variableId: Id;
+    type: DocumentIssueTypeEnum.unconfiguredGridDataSource;
 };
 
 export type DocumentIssue =
@@ -51,7 +78,9 @@ export type DocumentIssue =
     | FontLoadingDocumentIssue
     | ActionExecutionDocumentIssue
     | ActionRegisterDocumentIssue
-    | ActionCircularDocumentIssue;
+    | ActionCircularDocumentIssue
+    | VariableMappingDocumentIssue
+    | UnconfiguredGridDataSourceDocumentIssue;
 
 export type UndoState = {
     canUndo: boolean;

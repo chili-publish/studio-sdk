@@ -6,6 +6,10 @@ import { ConnectorController } from './controllers/ConnectorController';
 import { PageController } from './controllers/PageController';
 import { CanvasController } from '../controllers/CanvasController';
 import { FrameController } from './controllers/FrameController';
+import { BrandKitController } from './controllers/BrandKitController';
+import { ActionController } from './controllers/ActionController';
+import { AnimationController } from './controllers/AnimationController';
+import { ParagraphStyleController } from './controllers/ParagraphStyleController';
 
 /**
  * The next initiator is a split off on SDK level to tag next features.
@@ -31,6 +35,10 @@ export class NextInitiator {
     page: PageController;
     canvas: CanvasController;
     frame: FrameController;
+    brandKit: BrandKitController;
+    action: ActionController;
+    animation: AnimationController;
+    paragraphStyle: ParagraphStyleController;
 
     /**
      * The next initiator is a split off on SDK level to tag next features
@@ -48,5 +56,9 @@ export class NextInitiator {
         this.page = new PageController(this.editorAPI);
         this.canvas = new CanvasController(this.editorAPI);
         this.frame = new FrameController(this.editorAPI);
+        this.brandKit = new BrandKitController(this.editorAPI);
+        this.action = new ActionController(this.editorAPI);
+        this.animation = new AnimationController(this.editorAPI);
+        this.paragraphStyle = new ParagraphStyleController(this.editorAPI);
     }
 }

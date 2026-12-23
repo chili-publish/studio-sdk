@@ -88,11 +88,11 @@ export class PageController {
      * An unknown page id throws an error before any of these checks.
      * Nothing changes in the document when it throws an error.
      * @param pageId the id of the page
-     * @returns
+     * @returns the id of the new page
      */
     duplicate = async (pageId: Id) => {
         const res = await this.#editorAPI;
-        return res.duplicatePage(pageId).then((result) => getEditorResponseData<null>(result));
+        return res.duplicatePage(pageId).then((result) => getEditorResponseData<Id>(result));
     };
 
     /**

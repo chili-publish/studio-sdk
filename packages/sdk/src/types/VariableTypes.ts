@@ -76,6 +76,7 @@ export interface ListVariableItem {
 export interface ListVariable extends Variable {
     items: string[];
     selected?: string;
+    removeParagraphIfEmpty?: boolean;
     prefix?: ValueWithStyle;
     suffix?: ValueWithStyle;
 }
@@ -132,6 +133,8 @@ export interface DataSourceVariable extends Variable {
 export interface RichTextVariable extends Variable {
     value: null;
     ruleSetId: string;
+    removeParagraphIfEmpty?: boolean;
+    maxCharacters?: number;
 }
 
 export type DateRestriction = RelativeDate | AbsoluteDate;

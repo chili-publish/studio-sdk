@@ -265,6 +265,7 @@ export class BarcodeController {
             case BarcodeType.ean8:
                 allowToggleLightMarginIndicator = true;
             // Intentional fall-through
+            case BarcodeType.isbn:
             case BarcodeType.upca:
             case BarcodeType.upce:
                 allowToggleText = false;

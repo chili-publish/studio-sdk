@@ -23,6 +23,7 @@ export type DataItem = {
 
 export type DataModel = {
     properties: DataModelProperty[];
+    itemIdPropertyName?: string;
 };
 
 export type DataSourceVariableDataModel = DataModel & {
@@ -44,7 +45,12 @@ export interface BidirectionalNavigation extends OneDirectionalNavigation {
 
 export type WithNavigation<T, N extends OneDirectionalNavigation | BidirectionalNavigation> = T & N;
 
-export type DataPage = WithNavigation<Pick<QueryPage<DataItem>, 'data'>, OneDirectionalNavigation>;
+export type DataPage = WithNavigation<Pick<QueryPage<DataItem>, 'data'>, OneDirectionalNavigation> & {
+    /**
+     * The token of the previous page, `null` when there is none.
+     */
+    previousPageToken?: string | null;
+};
 
 export type BidirectionalDataPage = WithNavigation<Pick<QueryPage<DataItem>, 'data'>, BidirectionalNavigation>;
 

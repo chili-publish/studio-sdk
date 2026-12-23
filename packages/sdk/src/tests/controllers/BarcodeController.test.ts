@@ -322,5 +322,19 @@ describe('BarcodeController', () => {
                 allowToggleDrawStartAndEndChar: false,
             });
         });
+        it('retuns valid configuration for isbn', () => {
+            const options = mockedBarcodeController.getBarcodeConfigationOptions(BarcodeType.isbn);
+            expect(options).toEqual({
+                allowEnableMagnification: true,
+                allowBarHeight: true,
+                allowQuietZone: true,
+                allowedCharacterSets: undefined,
+                allowedErrorCorrectionLevels: undefined,
+                allowToggleText: false,
+                quietZoneAlwaysCombined: false,
+                allowToggleLightMarginIndicator: false,
+                allowToggleDrawStartAndEndChar: false,
+            });
+        });
     });
 });
