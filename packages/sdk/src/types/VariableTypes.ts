@@ -97,7 +97,11 @@ export interface NumberVariable extends Variable {
     value: number;
     numberOfDecimals: number;
     decimalCharacterStyleId?: string;
+    /** Any text, `''` for none. */
     decimalSeparator: string;
+    /** The character style of the decimal separator only. */
+    decimalSeparatorCharacterStyleId?: string;
+    /** Any text, `''` for none. */
     thousandsSeparator: string;
     minValue?: number;
     maxValue?: number;
@@ -216,6 +220,9 @@ export interface NumberVariablePropertiesDeltaUpdate {
     };
     decimalSeparator?: {
         value: string;
+    };
+    decimalSeparatorCharacterStyleId?: {
+        value: string | null;
     };
     thousandsSeparator?: {
         value: string;
