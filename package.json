@@ -22,7 +22,7 @@
         "build-docs-html": "node cicd.js sdk,actions yarn build-docs-html"
     },
     "dependencies": {
-        "glob": "^10.3.5"
+        "glob": "^14.0.9"
     },
     "devDependencies": {
         "husky": "^8.0.3"
