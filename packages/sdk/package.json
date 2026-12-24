@@ -8,6 +8,14 @@
         "url": "git://github.com/chili-publish/studio-sdk.git"
     },
     "license": "MIT",
+    "resolutions": {
+        "**/@vue/language-core/minimatch": "^11.0.12",
+        "**/@microsoft/api-extractor/semver": "^7.8.6",
+        "**/@rushstack/node-core-library/semver": "^7.8.6",
+        "jest-junit/uuid": "^11.1.1",
+        "**/jsdom/parse5": "8.1.1",
+        "**/@types/jsdom/parse5": "8.1.1"
+    },
     "dependencies": {
         "penpal": "6.1.0"
     },
