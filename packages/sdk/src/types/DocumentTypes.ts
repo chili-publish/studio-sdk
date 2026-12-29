@@ -18,6 +18,8 @@ export enum DocumentIssueTypeEnum {
     actionRegister = 'actionRegister',
     actionExecution = 'actionExecution',
     actionCircular = 'actionCircular',
+    dataSourceUnavailable = 'dataSourceUnavailable',
+    dataSourceUnconfigured = 'dataSourceUnconfigured',
 }
 
 export type OverflowDocumentIssue = {
@@ -46,12 +48,34 @@ export type ActionCircularDocumentIssue = {
     type: DocumentIssueTypeEnum.actionCircular;
 };
 
+/**
+ * The data of a data source variable that something in the document reads could not be loaded.
+ * Raised once per variable, however many frames read it.
+ */
+export type DataSourceUnavailableDocumentIssue = {
+    variableId: Id;
+    componentFrameId?: Id | null;
+    type: DocumentIssueTypeEnum.dataSourceUnavailable;
+};
+
+/**
+ * A data source variable that something in the document reads is not set up in the template, so it has nothing to load.
+ * Raised once per variable, however many frames read it.
+ */
+export type DataSourceUnconfiguredDocumentIssue = {
+    variableId: Id;
+    componentFrameId?: Id | null;
+    type: DocumentIssueTypeEnum.dataSourceUnconfigured;
+};
+
 export type DocumentIssue =
     | OverflowDocumentIssue
     | FontLoadingDocumentIssue
     | ActionExecutionDocumentIssue
     | ActionRegisterDocumentIssue
-    | ActionCircularDocumentIssue;
+    | ActionCircularDocumentIssue
+    | DataSourceUnavailableDocumentIssue
+    | DataSourceUnconfiguredDocumentIssue;
 
 export type UndoState = {
     canUndo: boolean;

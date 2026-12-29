@@ -152,6 +152,8 @@ export type {
     ActionCircularDocumentIssue,
     ActionExecutionDocumentIssue,
     ActionRegisterDocumentIssue,
+    DataSourceUnavailableDocumentIssue,
+    DataSourceUnconfiguredDocumentIssue,
     DocumentError,
     DocumentIssue,
     FontLoadingDocumentIssue,
