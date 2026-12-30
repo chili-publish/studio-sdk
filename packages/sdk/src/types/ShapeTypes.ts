@@ -133,7 +133,7 @@ export interface StrokeDashPair {
  * - `cap`: default `butt`. Used by the pattern only.
  * - `corners`: default `fit`. Used by the pattern only.
  *
- * Examples: dashed `{ pattern: [{ dash: 4, gap: 3 }] }`,
+ * Examples: dashed `{ pattern: [{ dash: 4, gap: 3 }], cap: StrokeLineCap.butt }`,
  * dotted `{ pattern: [{ dash: 0, gap: 2 }], cap: StrokeLineCap.round }`.
  * @experimental This type is experimental and may be changed in the future.
  */
